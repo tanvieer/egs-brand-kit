@@ -59,8 +59,20 @@ function findChrome() {
     'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
     '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   ].filter(Boolean);
-  return candidates.find((p) => fs.existsSync(p)) || null;
+  const found = candidates.find((p) => fs.existsSync(p));
+  if (found) return found;
+  // Anything else named like Chrome on PATH (cloud sandboxes, Linux distros).
+  for (const name of ['chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable', 'chrome']) {
+    try {
+      const hit = execFileSync('which', [name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      if (hit) return hit;
+    } catch {}
+  }
+  return null;
 }
+
+// Root (as in most cloud and container sandboxes) cannot start Chrome's own sandbox.
+const isRoot = typeof process.getuid === 'function' && process.getuid() === 0;
 
 let result = { overflow: false, scale: 1 };
 try {
@@ -68,10 +80,10 @@ try {
   if (pw) {
     // Playwright's own Chromium first; if its download is missing, the installed Chrome.
     let browser;
-    try { browser = await pw.chromium.launch(); } catch (error) {
+    try { browser = await pw.chromium.launch({ args: isRoot ? ['--no-sandbox'] : [] }); } catch (error) {
       const chrome = findChrome();
       if (!chrome) throw error;
-      browser = await pw.chromium.launch({ executablePath: chrome });
+      browser = await pw.chromium.launch({ executablePath: chrome, args: isRoot ? ['--no-sandbox'] : [] });
     }
     try {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
@@ -87,6 +99,7 @@ try {
     if (!chrome) throw new Error('Neither Playwright nor Chrome found. Run "npm i -g playwright && npx playwright install chromium", or set CHROME_PATH.');
     execFileSync(chrome, [
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+      ...(isRoot ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
       `--window-size=${width},${height}`, '--virtual-time-budget=4000', `--screenshot=${out}`, pathToFileURL(tmp).href,
     ], { stdio: 'ignore' });
     console.warn('Rendered with Chrome CLI: the fit result is not reported here. A red "TEXT DOES NOT FIT" bar on the image means it overflowed.');

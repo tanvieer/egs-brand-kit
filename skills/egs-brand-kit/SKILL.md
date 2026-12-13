@@ -3,7 +3,7 @@ name: egs-brand-kit
 description: Make Eso German Shikhi (EGS) social media graphics that always look the same - announcements, daily quizzes, quiz answers and posters for Facebook, Instagram, Telegram and WhatsApp - with the EGS logo, www.egsbd.org and facebook.com/esogermanshikhi on every image. Use whenever someone asks for an EGS post, banner, poster, notice, quiz card, admission or class announcement, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona").
 license: MIT (code). The EGS name and logo are not licensed; see NOTICE.md in the repository.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   repository: https://github.com/tanvieer/egs-brand-kit
 ---
 

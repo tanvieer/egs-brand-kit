@@ -8,6 +8,12 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+- `render.mjs` finds Chrome or Chromium anywhere on `PATH` (cloud sandboxes such as ChatGPT), not only in the usual install folders.
+- Chrome starts when the renderer runs as root (containers and cloud sandboxes) by adding `--no-sandbox` there only.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -19,5 +25,6 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/tanvieer/egs-brand-kit/releases/tag/v1.0.0

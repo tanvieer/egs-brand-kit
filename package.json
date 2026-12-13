@@ -1,6 +1,6 @@
 {
   "name": "egs-brand-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Agent skill for Eso German Shikhi social media graphics: announcements, quizzes and posters on one fixed brand theme.",
   "license": "MIT",
