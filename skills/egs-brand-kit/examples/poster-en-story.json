@@ -1,0 +1,35 @@
+{
+  "type": "poster",
+  "size": "story",
+  "lang": "en",
+  "kicker": "Admission open",
+  "title": "Learn German",
+  "titleAccent": "from A1 to B2",
+  "body": "Live online classes, mentor support in every batch, and model tests before your exam.",
+  "chips": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "details": [
+    {
+      "label": "Classes",
+      "value": "2 days a week"
+    },
+    {
+      "label": "Next batch",
+      "value": "January 2027"
+    },
+    {
+      "label": "Format",
+      "value": "Live, online"
+    },
+    {
+      "label": "Certificate",
+      "value": "After the final exam"
+    }
+  ],
+  "cta": "www.egsbd.org/courses",
+  "ctaLabel": "Apply at"
+}

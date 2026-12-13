@@ -1,0 +1,27 @@
+{
+  "type": "poster",
+  "size": "portrait",
+  "lang": "bn",
+  "kicker": "নতুন batch · জানুয়ারি ২০২৭",
+  "title": "জার্মান শিখুন",
+  "titleAccent": "Live class-এ, mentor-এর সাথে",
+  "body": "A1 থেকে B2 পর্যন্ত live online class, প্রতিটি batch-এ mentor support আর model test।",
+  "chips": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "details": [
+    {
+      "label": "Class",
+      "value": "সপ্তাহে ২ দিন, online"
+    },
+    {
+      "label": "শুরু",
+      "value": "জানুয়ারি ২০২৭"
+    }
+  ],
+  "cta": "www.egsbd.org/courses",
+  "ctaLabel": "ভর্তি"
+}

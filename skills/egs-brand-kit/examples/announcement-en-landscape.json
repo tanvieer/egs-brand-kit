@@ -1,0 +1,17 @@
+{
+  "type": "announcement",
+  "size": "landscape",
+  "lang": "en",
+  "title": "Class schedule change",
+  "body": "The A2 Saturday class moves to Sunday this week only.",
+  "details": [
+    {
+      "label": "Batch",
+      "value": "A2 Evening"
+    },
+    {
+      "label": "New time",
+      "value": "Sun, 8:00 pm (GMT+6)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "quiz",
+  "size": "portrait",
+  "lang": "de",
+  "badge": "B1",
+  "title": "Welche Präposition passt?",
+  "question": "Ich warte ___ den Bus.",
+  "options": [
+    "auf",
+    "für",
+    "an",
+    "über"
+  ]
+}

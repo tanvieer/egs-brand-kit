@@ -1,0 +1,23 @@
+{
+  "type": "announcement",
+  "size": "square",
+  "lang": "bn",
+  "title": "B2 DAF batch-এ ভর্তি চলছে",
+  "body": "নতুন B2 DAF batch শুরু হচ্ছে জানুয়ারিতে। আসন সীমিত, তাই আগেই আবেদন করুন।",
+  "details": [
+    {
+      "label": "Class শুরু",
+      "value": "১৩ জানুয়ারি ২০২৭"
+    },
+    {
+      "label": "সময়",
+      "value": "সোম ও বুধ, রাত ৯:৩০"
+    },
+    {
+      "label": "Course fee",
+      "value": "৳১৮,০০০"
+    }
+  ],
+  "cta": "www.egsbd.org/courses",
+  "ctaLabel": "আবেদন করুন"
+}

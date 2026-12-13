@@ -1,0 +1,18 @@
+{
+  "type": "quiz",
+  "size": "square",
+  "lang": "bn",
+  "badge": "A1",
+  "kicker": "Quiz-এর উত্তর",
+  "title": "সঠিক article কোনটি?",
+  "level": "A1",
+  "question": "___ Tisch ist neu.",
+  "options": [
+    "Der",
+    "Die",
+    "Das",
+    "Den"
+  ],
+  "answer": 0,
+  "explanation": "Tisch হলো maskulin, তাই Nominativ-এ der Tisch।"
+}

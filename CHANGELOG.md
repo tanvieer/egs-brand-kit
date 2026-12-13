@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to the EGS brand kit. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the kit uses [Semantic Versioning](https://semver.org/):
+
+- **MAJOR**: the look changes on purpose (new layout, colours or header/footer), or a data field is renamed or removed.
+- **MINOR**: something new that keeps old JSON working (a new type, size, field or language).
+- **PATCH**: fixes that do not change the look on purpose (spacing, a font glitch, docs).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-13
+
+### Added
+- One template for every EGS graphic: header with the logo and both names, footer with www.egsbd.org, facebook.com/esogermanshikhi and the three-colour strip.
+- Three types: `announcement`, `quiz` (question, answer post with explanation) and `poster`.
+- Four sizes: `square` 1080x1080, `portrait` 1080x1350, `story` 1080x1920, `landscape` 1200x630.
+- Bangla, English and German defaults, with Inter and Hind Siliguri bundled.
+- `render.mjs`: data JSON to PNG with Playwright or Chrome; shrinks long text and fails when it still does not fit.
+- `check-update.mjs`: tells the agent when a newer release exists and how to update.
+- Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
+
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tanvieer/egs-brand-kit/releases/tag/v1.0.0

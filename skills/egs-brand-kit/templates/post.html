@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  EGS brand kit: the one layout for every announcement, quiz and poster.
+  Do not edit colours, fonts, header or footer per post: change the data JSON.
+  scripts/render.mjs fills window.EGS_DATA and takes the screenshot.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <div class="bg-glow"></div>
+  <div class="bg-dots"></div>
+  <div class="bg-words" aria-hidden="true"><span>Hallo! · Danke</span><span>Guten Tag · Tschüss</span><span>Ich lerne Deutsch</span></div>
+
+  <header class="head">
+    <div class="logo"><img src="../assets/logo.svg" alt=""></div>
+    <div class="brand">
+      <div class="brand__name">Eso German Shikhi</div>
+      <div class="brand__bn">এসো জার্মান শিখি</div>
+    </div>
+    <div class="head__badge" id="badge"></div>
+  </header>
+
+  <main class="main" id="main"></main>
+
+  <footer class="foot">
+    <div class="foot__links">
+      <span class="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2M12 2.8C9.4 5.3 8.1 8.4 8.1 12s1.3 6.7 3.9 9.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        www.egsbd.org
+      </span>
+      <span class="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+        facebook.com/esogermanshikhi
+      </span>
+    </div>
+    <div class="foot__tag">নিজে শিখি, অন্যকে শেখাই</div>
+  </footer>
+  <div class="strip"><i></i><i></i><i></i></div>
+</div>
+
+<script>
+window.EGS_DATA = /*__DATA__*/null;
+
+(function () {
+  const d = window.EGS_DATA || {
+    type: 'announcement', lang: 'bn', size: 'square',
+    title: 'Template preview', body: 'Render with scripts/render.mjs and a data JSON.',
+  };
+  const lang = ['bn', 'en', 'de'].includes(d.lang) ? d.lang : 'bn';
+  const type = ['announcement', 'quiz', 'poster'].includes(d.type) ? d.type : 'announcement';
+  const T = {
+    kicker: {
+      announcement: { bn: 'ঘোষণা', en: 'Announcement', de: 'Mitteilung' },
+      quiz: { bn: 'আজকের Quiz', en: "Today's quiz", de: 'Quiz des Tages' },
+      poster: { bn: 'Eso German Shikhi', en: 'Eso German Shikhi', de: 'Eso German Shikhi' },
+    },
+    quizCta: { bn: 'আপনার উত্তর কমেন্টে লিখুন', en: 'Write your answer in the comments', de: 'Schreiben Sie Ihre Antwort in die Kommentare' },
+    answer: { bn: 'সঠিক উত্তর', en: 'Correct answer', de: 'Richtige Antwort' },
+  };
+
+  const canvas = document.getElementById('canvas');
+  canvas.classList.add('t-' + type, 'l-' + lang, 's-' + (d.size || 'square'));
+  document.documentElement.lang = lang;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null && text !== '') n.textContent = String(text);
+    return n;
+  };
+  const main = document.getElementById('main');
+  const add = (n) => { main.appendChild(n); return n; };
+
+  if (d.badge) { document.getElementById('badge').textContent = d.badge; canvas.classList.add('has-badge'); }
+  else document.getElementById('badge').remove();
+
+  add(el('div', 'kicker', d.kicker || T.kicker[type][lang]));
+
+  if (d.title) {
+    const h = add(el('h1', 'title'));
+    h.appendChild(el('span', 'title__main', d.title));
+    if (d.titleAccent) h.appendChild(el('span', 'title__accent', d.titleAccent));
+  }
+  if (d.body) add(el('p', 'body', d.body));
+
+  if (Array.isArray(d.chips) && d.chips.length) {
+    const row = add(el('div', 'chips'));
+    d.chips.forEach((c) => row.appendChild(el('span', 'chip', c)));
+  }
+
+  if (type === 'quiz') {
+    const q = add(el('div', 'quiz'));
+    const head = q.appendChild(el('div', 'quiz__head'));
+    // The level shows once: in the header badge, or else next to the question.
+    if (d.level && d.level !== d.badge) head.appendChild(el('span', 'quiz__level', d.level));
+    head.appendChild(el('div', 'quiz__q', d.question || ''));
+    const opts = Array.isArray(d.options) ? d.options : [];
+    const long = opts.some((o) => String(o).length > 22);
+    const grid = q.appendChild(el('div', 'quiz__opts' + (long ? ' is-list' : '')));
+    const reveal = Number.isInteger(d.answer);
+    opts.forEach((o, i) => {
+      const item = grid.appendChild(el('div', 'opt' + (reveal && i === d.answer ? ' is-right' : '') + (reveal && i !== d.answer ? ' is-dim' : '')));
+      item.appendChild(el('span', 'opt__letter', 'ABCDEF'[i]));
+      item.appendChild(el('span', 'opt__text', o));
+    });
+    if (reveal && d.explanation) {
+      const ex = q.appendChild(el('div', 'quiz__ex'));
+      ex.appendChild(el('strong', '', T.answer[lang] + ': ' + 'ABCDEF'[d.answer]));
+      ex.appendChild(el('span', '', d.explanation));
+    }
+  }
+
+  if (Array.isArray(d.details) && d.details.length) {
+    const box = add(el('div', 'details'));
+    d.details.forEach((r) => {
+      const row = box.appendChild(el('div', 'detail'));
+      row.appendChild(el('span', 'detail__label', r.label));
+      row.appendChild(el('span', 'detail__value', r.value));
+    });
+  }
+
+  // Call to action: a signpost, not a button (nothing on an image can be clicked).
+  const cta = d.cta || (type === 'quiz' && !Number.isInteger(d.answer) ? T.quizCta[lang] : '');
+  if (cta) {
+    const box = add(el('div', 'cta'));
+    const arrow = box.appendChild(el('span', 'cta__arrow'));
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const text = box.appendChild(el('span', 'cta__text'));
+    if (d.ctaLabel) text.appendChild(el('span', 'cta__label', d.ctaLabel));
+    text.appendChild(el('span', 'cta__main', cta));
+  }
+  if (d.note) add(el('p', 'note', d.note));
+
+  // Shrink the content (never the header or footer) until it fits.
+  const fit = () => {
+    // A story has room to spare: start bigger there.
+    let s = d.size === 'story' ? 1.24 : 1;
+    canvas.style.setProperty('--s', s);
+    while (main.scrollHeight > main.clientHeight + 1 && s > 0.62) {
+      s = Math.round((s - 0.03) * 100) / 100;
+      canvas.style.setProperty('--s', s);
+    }
+    window.__egsOverflow = main.scrollHeight > main.clientHeight + 1;
+    // Visible in the image too, for renderers that cannot read the flag.
+    if (window.__egsOverflow) canvas.appendChild(el('div', 'overflow-flag', 'TEXT DOES NOT FIT: shorten it or use a taller size'));
+    window.__egsScale = s;
+    window.__egsReady = true;
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(fit));
+})();
+</script>
+</body>
+</html>

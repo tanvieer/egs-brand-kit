@@ -1,0 +1,15 @@
+{
+  "type": "quiz",
+  "size": "square",
+  "lang": "bn",
+  "badge": "A1",
+  "title": "সঠিক article কোনটি?",
+  "level": "A1",
+  "question": "___ Tisch ist neu.",
+  "options": [
+    "Der",
+    "Die",
+    "Das",
+    "Den"
+  ]
+}

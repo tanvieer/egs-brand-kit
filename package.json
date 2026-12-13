@@ -1,0 +1,19 @@
+{
+  "name": "egs-brand-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skill for Eso German Shikhi social media graphics: announcements, quizzes and posters on one fixed brand theme.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/tanvieer/egs-brand-kit.git" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "samples": "node scripts/build-samples.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/build-samples.mjs --check",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

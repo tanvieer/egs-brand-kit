@@ -1,0 +1,13 @@
+{
+  "name": "egs-brand-kit",
+  "owner": { "name": "Eso German Shikhi", "url": "https://www.egsbd.org" },
+  "metadata": { "description": "EGS brand kit for AI agents" },
+  "plugins": [
+    {
+      "name": "egs-brand-kit",
+      "source": "./",
+      "description": "Eso German Shikhi announcements, quizzes and posters on one fixed brand theme.",
+      "version": "1.0.0"
+    }
+  ]
+}
