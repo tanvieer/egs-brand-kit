@@ -27,5 +27,20 @@ for (const file of fs.readdirSync(examples).filter((f) => f.endsWith('.json')).s
     console.error(`FAIL ${file}\n${error.stderr || error.message}`);
   }
 }
+// The PDF example, first page as a picture. The picture needs pdftoppm (poppler).
+const pdf = path.join(os.tmpdir(), `egs-material-${process.pid}.pdf`);
+try {
+  execFileSync(process.execPath, [path.join(skill, 'pdf', 'scripts', 'render.mjs'), path.join(examples, 'material.html'), pdf], { encoding: 'utf8', stdio: 'pipe' });
+  console.log('ok   material.html');
+  if (!check) {
+    try { execFileSync('pdftoppm', ['-r', '110', '-f', '1', '-singlefile', '-png', pdf, path.join(outDir, 'material')]); }
+    catch { console.log('     no pdftoppm: docs/samples/material.png not changed'); }
+  }
+} catch (error) {
+  failed += 1;
+  console.error(`FAIL material.html\n${error.stderr || error.message}`);
+} finally {
+  fs.rmSync(pdf, { force: true });
+}
 if (check) fs.rmSync(outDir, { recursive: true, force: true });
 process.exit(failed ? 1 : 0);

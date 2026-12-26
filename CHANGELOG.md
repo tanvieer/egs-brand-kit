@@ -8,6 +8,10 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+### Changed
+- README in simple English for EGS staff, with instructions that let an AI agent install the skill from the repository link. Everything technical is in `docs/technical.md`.
+- Fuller study material example.
+
 ## [2.1.0] - 2026-12-26
 
 ### Added
