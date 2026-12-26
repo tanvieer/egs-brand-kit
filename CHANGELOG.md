@@ -8,6 +8,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-26
+
 ### Fixed
 - Class slides: a grey square around the logo on the first and the last slide in Preview on the Mac. It was the soft shadow.
 - Slides with long sentences use bigger text, and headings inside a box keep a distance from the text above.
@@ -77,7 +79,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...v2.1.0

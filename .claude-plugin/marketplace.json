@@ -7,7 +7,7 @@
       "name": "egs-brand-kit",
       "source": "./",
       "description": "Eso German Shikhi announcements, quizzes, posters, class slides and study material PDFs on one fixed brand theme.",
-      "version": "2.3.0"
+      "version": "2.3.1"
     }
   ]
 }
