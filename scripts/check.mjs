@@ -42,6 +42,15 @@ for (const file of ['templates/post.html', 'templates/brand.css', 'assets/logo.w
   if (!fs.existsSync(path.join(skill, file))) fail(`missing ${file}`);
 }
 
+// Soft shadows become grey squares in Preview on the Mac: none in the PDF themes.
+for (const file of ['theme.css', 'slides.css']) {
+  const css = fs.readFileSync(path.join(skill, 'pdf', 'assets', file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, name, value] of css.matchAll(/(box-shadow|text-shadow|filter)\s*:\s*([^;}]+)/g)) {
+    const soft = name === 'filter' ? /blur|drop-shadow/.test(value) : value.split(/,(?![^(]*\))/).some((one) => parseFloat(one.trim().replace(/^inset\s+/, '').split(/\s+/)[2]) > 0);
+    if (soft) fail(`pdf/assets/${file}: soft ${name} "${value.trim()}"`);
+  }
+}
+
 const types = new Set(['announcement', 'quiz', 'poster']);
 const sizes = new Set(['square', 'portrait', 'story', 'landscape']);
 const emoji = /\p{Extended_Pictographic}/u;

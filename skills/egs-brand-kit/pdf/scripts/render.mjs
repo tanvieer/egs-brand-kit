@@ -11,7 +11,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { LINKS, QR_URL, esc, tables } from './parts.mjs';
+import { LINKS, QR_URL, esc, noSoftShadows, tables } from './parts.mjs';
 import { launch } from './playwright.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +47,8 @@ async function render(srcArg, outArg) {
       // A page without its logo, background or QR code must never be saved.
       const lost = await tab.evaluate(() => [...document.images].filter((img) => !img.complete || !img.naturalWidth).map((img) => img.getAttribute('src')));
       if (lost.length) throw new Error(`picture missing: ${lost.join(', ')}`);
+      const soft = await tab.evaluate(noSoftShadows);
+      if (soft) console.log(`${srcArg}: ${soft} soft shadows left out, Preview on the Mac shows them as grey squares`);
       // All faces, also for the page number in the margin, which does not load them itself.
       await tab.evaluate(() => Promise.all([...document.fonts].map((face) => face.load())));
       if (i) frameLinks = await tab.evaluate(() => [...document.querySelectorAll('a')].map((a) => { const r = a.getBoundingClientRect(); return [a.href, r.left, r.top, r.right, r.bottom].map((v) => (typeof v === 'number' ? v * 0.75 : v)); }));

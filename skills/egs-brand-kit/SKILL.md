@@ -2,7 +2,7 @@
 name: egs-brand-kit
 description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, class slides as PDF and PowerPoint, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, lesson slides or presentation, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "class er slide banao", "ppt banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.3.1"
+  version: "2.3.2"
 ---
 
 # EGS brand kit
@@ -147,7 +147,7 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 # C. Class slides: PDF and PowerPoint
 
-For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Always hand over both.
+For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Hand over both, unless the user wants only one: then delete the other file.
 
 **Ask before you make anything, also when the user already gave the content.** One short message, in the user's language, with only the questions that are still open:
 
@@ -211,6 +211,8 @@ Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.
 - In PowerPoint, list items, table rows and boxes come one by one with a click. `<section class="still">` shows everything at once.
 - Default: one idea on a slide, about 6 lines or a table with 6 rows. Compact: about 12 lines or 12 rows, side by side in `div.two` where it helps; do not leave its slides half empty. When the user wants the other design of a finished lesson, change `theme`, split or join the slides, and save it with `-compact` or `-default` at the end of the name. "TOO MUCH FOR ONE SLIDE" means nothing was saved: split the slide.
 - No half empty slides. Text and spacing grow by themselves to fill a slide, but one or two short lines stay thin. When the renderer says "MUCH EMPTY SPACE", or a page looks empty, add examples, a tip, a picture from the user or a second column, or join two slides, and render again. When several Compact slides are not full, use Default.
+- No soft shadows, blur or `filter` in a lesson or a theme file: Preview on the Mac shows them as a grey square, for example around the logo. The renderer leaves them out by itself.
+- An update of this skill does not change files that are already made. When the user reports a fault in an old PDF (grey square around the logo, title in the logo), render it again from its HTML file in `source/`, under the same name, and check the other lessons in `materials/slide` for the same fault.
 - A good lesson: goals, new words, rule with examples, quiz, exercise, homework.
 - The elements in PowerPoint are pictures, so that Bangla looks right on every computer. The text cannot be typed over there: change the HTML file and render again. Say this when the user wants to edit it.
 

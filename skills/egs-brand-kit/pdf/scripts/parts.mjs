@@ -21,3 +21,19 @@ export function tables(body) {
     return `<div class="table${plain}${columns >= 7 ? ' c7' : columns >= 4 ? ' c5' : ''}"><table>${/<colgroup[\s\S]*?<\/colgroup>/.exec(rest)?.[0] || ''}${first ? `<thead>${first}</thead>` : ''}<tbody>${rest.replace(/<colgroup[\s\S]*?<\/colgroup>/, '')}</tbody></table></div>`;
   });
 }
+
+// Runs in the page. Soft shadows, blur and similar effects become pictures in a PDF, and
+// Preview on the Mac draws those as grey squares. So they never get into a PDF.
+export function noSoftShadows() {
+  let removed = 0;
+  const off = (el, name) => { el.style.setProperty(name, 'none', 'important'); removed += 1; };
+  for (const el of document.querySelectorAll('body, body *')) {
+    const style = getComputedStyle(el);
+    // Colour first, then x, y, blur: a shadow without blur is a clean line and stays.
+    const soft = (value) => value.split(/,(?![^(]*\))/).some((one) => parseFloat(one.match(/-?[\d.]+px/g)?.[2] || 0) > 0);
+    if (soft(style.boxShadow)) off(el, 'box-shadow');
+    if (soft(style.textShadow)) off(el, 'text-shadow');
+    if (/blur|drop-shadow/.test(style.filter)) off(el, 'filter');
+  }
+  return removed;
+}
