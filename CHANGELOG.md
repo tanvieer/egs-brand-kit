@@ -8,6 +8,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-26
+
 ### Added
 - Class slides: the agent first asks for the length of the class, whether the author's information should be shown, and the design. The number of slides follows the minutes.
 - `author` and `authorInfo` on the first and the last slide.
@@ -71,7 +73,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...v2.0.0
