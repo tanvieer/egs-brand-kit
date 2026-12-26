@@ -20,3 +20,37 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Version consistency, SKILL.md, CHANGELOG, then every example must render without overflow.
       - run: npm test
+
+  # The way EGS staff use it: Windows, only the skill folder's own npm install, installed Chrome or Edge.
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm.cmd install --no-audit --no-fund
+        working-directory: skills/egs-brand-kit
+      - run: npm.cmd test
+      - name: Study material PDF, and back to text
+        working-directory: skills/egs-brand-kit
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          node pdf/scripts/render.mjs examples/material.html material.pdf
+          python -m pip install --quiet pymupdf fonttools uharfbuzz
+          python pdf/scripts/extract/extract.py material.pdf out.html
+          python pdf/scripts/extract/check.py material.pdf out.html
+      - name: Keep the results to look at
+        run: node scripts/build-samples.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-results
+          path: |
+            docs/samples/*.png
+            skills/egs-brand-kit/material.pdf

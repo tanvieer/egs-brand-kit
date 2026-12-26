@@ -3,11 +3,12 @@
 //
 //   node scripts/render.mjs <data.json> [out.png]
 //
-// Needs Node 18+ and either Playwright (local or global npm install) or
-// Google Chrome / Chromium. Exits non-zero if the text does not fit.
+// Needs Node 18+, `npm install` in the skill folder once (or a global Playwright)
+// and Google Chrome, Microsoft Edge or Playwright's own Chromium. Exits non-zero if the text does not fit.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -26,7 +27,7 @@ if (!dataPath) {
   console.error('Usage: node scripts/render.mjs <data.json> [out.png]');
   process.exit(2);
 }
-const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+const data = JSON.parse(fs.readFileSync(dataPath, 'utf8').replace(/^\uFEFF/, '')); // Windows editors add a BOM
 const size = SIZES[data.size] ? data.size : 'square';
 data.size = size;
 const [width, height] = SIZES[size];
@@ -44,10 +45,16 @@ async function loadPlaywright() {
     try { return createRequire(path.join(path.resolve(process.env.PLAYWRIGHT_PATH), 'noop.js'))(fs.existsSync(path.join(process.env.PLAYWRIGHT_PATH, 'package.json')) ? path.resolve(process.env.PLAYWRIGHT_PATH) : 'playwright'); } catch {}
   }
   try { return await import('playwright'); } catch {}
+  try { return await import('playwright-core'); } catch {}
   try {
     const root = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
     return createRequire(path.join(root, 'noop.js'))('playwright');
-  } catch { return null; }
+  } catch {}
+  const versions = path.join(os.homedir(), '.nvm/versions/node');
+  for (const v of fs.existsSync(versions) ? fs.readdirSync(versions) : []) {
+    try { return createRequire(path.join(versions, v, 'lib/node_modules/noop.js'))('playwright'); } catch {}
+  }
+  return null;
 }
 
 function findChrome() {
@@ -57,6 +64,9 @@ function findChrome() {
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
     '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   ].filter(Boolean);
   const found = candidates.find((p) => fs.existsSync(p));
@@ -92,11 +102,12 @@ try {
       result = await page.evaluate(() => ({ overflow: window.__egsOverflow, scale: window.__egsScale }));
       await page.screenshot({ path: out });
     } finally {
-      await browser.close();
+      // Chrome sometimes hangs on closing; the image is already saved then.
+      await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
     }
   } else {
     const chrome = findChrome();
-    if (!chrome) throw new Error('Neither Playwright nor Chrome found. Run "npm i -g playwright && npx playwright install chromium", or set CHROME_PATH.');
+    if (!chrome) throw new Error('No browser found. Install Google Chrome (or set CHROME_PATH) and run "npm install" in the skill folder.');
     execFileSync(chrome, [
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
       ...(isRoot ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
@@ -113,3 +124,4 @@ if (result.overflow) {
   console.error('Text does not fit even at the smallest scale: shorten it or use a taller size (portrait / story).');
   process.exit(3);
 }
+process.exit(0);

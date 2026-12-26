@@ -40,13 +40,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ivor
 .canvas.s-landscape { --u: calc(100vw / 1400); padding-top: calc(var(--u) * 48); }
 
 .bg-glow { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(circle at 92% 6%, rgba(242, 201, 76, .34), rgba(242, 201, 76, 0) 42%),
-    radial-gradient(circle at 0% 100%, rgba(143, 174, 139, .26), rgba(143, 174, 139, 0) 40%); }
-.bg-dots { position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: radial-gradient(rgba(51, 48, 42, .10) 1px, transparent 1.2px);
-  background-size: calc(var(--u) * 26) calc(var(--u) * 26);
-  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 45%); mask-image: linear-gradient(200deg, #000 0%, transparent 45%); }
+  background: radial-gradient(circle at 100% 0, rgba(242, 201, 76, .24), rgba(242, 201, 76, 0) calc(var(--u) * 411)); }
+.bg-logo { position: absolute; left: 50%; top: 50%; width: 93.3vmin; height: 93.3vmin; transform: translate(-50%, -50%); opacity: .105; pointer-events: none; }
 
 /* Header: always the logo, the English and the Bangla name. */
 .head { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 22); flex: none; }
@@ -121,22 +116,32 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ivor
 .t-poster .title { font-size: calc(var(--u) * 100 * var(--s)); }
 .t-poster.l-bn .title { font-size: calc(var(--u) * 90 * var(--s)); }
 
-/* Footer: always the website and the Facebook page. */
-.foot { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 24);
-  padding: calc(var(--u) * 26) 0 calc(var(--u) * 30); border-top: calc(var(--u) * 2) solid rgba(51, 48, 42, .12); }
-.foot__links { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 12) calc(var(--u) * 34); }
-.link { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); color: var(--action); font-size: calc(var(--u) * 27); font-weight: 700; }
-.link svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
-.foot__tag { color: var(--sage-deep); font-size: calc(var(--u) * 26); font-weight: 600; white-space: nowrap; }
+/* Footer: same as the EGS PDF footer. */
+.foot { position: relative; flex: none; display: flex; align-items: center; gap: calc(var(--u) * 22);
+  margin-bottom: calc(var(--u) * 14); padding: calc(var(--u) * 14) 0 calc(var(--u) * 14); border-top: calc(var(--u) * 2) solid rgba(51, 48, 42, .2); }
+.foot__links { display: flex; flex-direction: column; gap: calc(var(--u) * 8); margin-right: auto; }
+.link { display: inline-flex; align-items: center; gap: calc(var(--u) * 9); color: var(--action); font-size: calc(var(--u) * 21); font-weight: 500; line-height: 1.3; white-space: nowrap; }
+.link svg { flex: none; width: calc(var(--u) * 25); height: calc(var(--u) * 25); }
+.foot__tag { color: var(--sage-deep); font-size: calc(var(--u) * 22); font-weight: 600; line-height: 1.45; text-align: right; white-space: nowrap; }
+.foot__tag small { display: block; font-size: calc(var(--u) * 19); letter-spacing: .03em; }
+.foot__qr { flex: none; padding: calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 6); border: calc(var(--u) * 2) solid var(--border); border-radius: calc(var(--u) * 12);
+  background: #fff; color: var(--action); font-size: calc(var(--u) * 16); font-weight: 600; line-height: 1.5; text-align: center; white-space: nowrap; }
+.foot__qr img { display: block; width: 125px; height: 125px; margin: 0 auto calc(var(--u) * 4); }
 .strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--u) * 14); }
-.strip i:nth-child(1) { flex: 62; background: var(--ink); }
-.strip i:nth-child(2) { flex: 23; background: var(--gold); }
-.strip i:nth-child(3) { flex: 15; background: var(--sage); }
-.foot { margin-bottom: calc(var(--u) * 14); }
-.s-story .foot__links { flex-direction: column; }
+.strip i { flex: 1; background: var(--ink); }
+.strip i:nth-child(2) { background: var(--gold); }
+.strip i:nth-child(3) { background: var(--sage); }
 .overflow-flag { position: absolute; left: 0; right: 0; top: 0; padding: 16px; background: #b65a3b; color: #fff; font: 700 28px/1.2 var(--font); text-align: center; z-index: 9; }
-.bg-words { position: absolute; top: calc(var(--u) * 52); right: calc(var(--u) * 70); display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--u) * 2);
-  transform: rotate(-5deg); transform-origin: right top; pointer-events: none;
-  color: rgba(166, 140, 70, .34); font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: calc(var(--u) * 32); line-height: 1.25; white-space: nowrap; }
-.bg-words span:nth-child(2) { margin-right: calc(var(--u) * 46); }
-.s-landscape .bg-words, .has-badge .bg-words { display: none; }
+
+/* Landscape has little height: smaller header, tighter content, details side by side. */
+.s-landscape { padding-top: calc(var(--u) * 32) !important; }
+.s-landscape .logo { width: calc(var(--u) * 88); height: calc(var(--u) * 88); }
+.s-landscape .brand__name { font-size: calc(var(--u) * 34); }
+.s-landscape .brand__bn { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 23); }
+.s-landscape .main { padding: 0; gap: calc(var(--u) * 20 * var(--s)); }
+.s-landscape:not(.t-announcement) .details { grid-template-columns: none; }
+.s-landscape:not(.t-announcement) .detail { padding: calc(var(--u) * 14 * var(--s)) calc(var(--u) * 22 * var(--s)); }
+.s-landscape.t-announcement .details { display: flex; flex-direction: column; }
+.s-landscape.t-announcement .detail { padding-top: calc(var(--u) * 14 * var(--s)); padding-bottom: calc(var(--u) * 14 * var(--s)); }
+.s-landscape .foot { padding: calc(var(--u) * 10) 0; }
+.s-landscape:not(.t-announcement) .details { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
