@@ -190,7 +190,7 @@ Also ask for the topic or the level when they are missing. With a material PDF a
 </section>
 ```
 
-Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide, for example the minutes. Leave `author` out for the empty place on the first and the last slide. `author` and `authorInfo`: a fixed name and one short line there. `"author": false`: no place at all. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
+Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide, for example the minutes. Leave `author` out for the empty place on the first and the last slide. `author` and `authorInfo`: a fixed name and one short line there. `"author": false`: no place at all. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. The last slide always shows the Linktree QR code big with "QR কোডটি স্ক্যান করুন"; the script draws it, so do not add your own. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
 
 2. `node <skill>/pdf/scripts/slides.mjs <HTML file> <PDF file>`, with the paths from "Where to save". It writes the PDF and, next to it, the PowerPoint file with the same name.
 3. Look at every page of the PDF. The PowerPoint slides are made from the same pages.

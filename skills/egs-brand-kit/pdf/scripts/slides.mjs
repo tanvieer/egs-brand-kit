@@ -46,6 +46,9 @@ const pictures = (html) => html.replace(/(<img[^>]*\ssrc=")([^"]+)"/g, (all, sta
 
 const anchors = LINKS.map(([url, label, icon]) => `<a href="${url}"><svg viewBox="0 0 24 24">${icon}</svg>${label}</a>`).join('');
 const contact = `<div class="contact"><div class="links">${anchors}</div><div class="motto">নিজে শিখি, অন্যকে শেখাই<small>ESTD 2019</small></div><a class="qr" href="${QR_URL}"><img src="qr-linktree.svg" alt="">linktr.ee/egsbd</a></div>`;
+// The last slide has the QR code big, for the students' phones, so not again in the footer.
+const contactEnd = contact.replace(/<a class="qr"[\s\S]*?<\/a>/, '');
+const scan = `<a class="scan" href="${QR_URL}"><img src="qr-linktree.svg" alt=""><strong>QR কোডটি স্ক্যান করুন</strong><span>Scannen Sie den QR-Code</span><small>linktr.ee/egsbd</small></a>`;
 const low = `<div class="low">${anchors}<div class="motto">নিজে শিখি, অন্যকে শেখাই</div></div>`;
 
 const pages = [];
@@ -71,9 +74,9 @@ const brand = '<div><strong>Eso German Shikhi</strong><span>এসো জার�
 // Compact: the heading stands in the header, the EGS name in the footer.
 const inHead = (kind) => theme === 'compact' && ['text', 'ask', 'show'].includes(kind);
 const heading = /<h2[^>]*>[\s\S]*?<\/h2>/;
-const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}">${kind === 'cover' || kind === 'end' ? '<img class="big-logo" src="logo.webp" alt="">' : '<img class="bg" src="background-slide.jpg" alt="">'}
+const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}">${kind === 'cover' ? '<img class="big-logo" src="logo.webp" alt="">' : kind === 'end' ? scan : '<img class="bg" src="background-slide.jpg" alt="">'}
 <div class="top"><img src="logo-head.jpg" alt="">${inHead(kind) ? heading.exec(main)[0] : brand}<span class="where">${kind === 'cover' ? '' : `${esc(meta.header || meta.title)} · ${i + 1} / ${pages.length}`}</span>${meta.level ? `<div class="level">${esc(meta.level)}</div>` : ''}</div>
-<div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' || kind === 'end' ? contact : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
+<div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' ? contact : kind === 'end' ? contactEnd : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
 
 // Photographs every element of every slide and says how it moves.
 async function powerpoint(tab) {
@@ -156,7 +159,7 @@ async function powerpoint(tab) {
         joined = !unit.only;
       }
     }
-    const links = kind !== 'cover' && kind !== 'end' ? [] : await slide.evaluate((el) => [...el.querySelectorAll('.contact a')].map((a) => { const r = a.getBoundingClientRect(); const s = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, url: a.href }; }));
+    const links = kind !== 'cover' && kind !== 'end' ? [] : await slide.evaluate((el) => [...el.querySelectorAll('.contact a, a.scan')].map((a) => { const r = a.getBoundingClientRect(); const s = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, url: a.href }; }));
     out.push({ name: label || meta.title, transition: kind === 'part' ? 'push' : 'fade', background, pictures, links, steps });
   }
   return out;

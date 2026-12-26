@@ -12,6 +12,7 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ### Added
 - Class slides keep an empty place for the teacher's name on the first and the last slide. The EGS staff panel shows the name of the signed-in staff member there. A fixed name is still possible with `author`, and `"author": false` leaves the place out.
+- The last slide shows the Linktree QR code big, with the words to scan it, in place of the big logo.
 
 ## [2.3.2] - 2026-12-26
 
