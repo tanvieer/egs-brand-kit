@@ -20,7 +20,7 @@ import { launch } from './playwright.mjs';
 const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const [srcArg, outArg, extra] = process.argv.slice(2);
 if (!srcArg || extra || !/\.pdf$/i.test(outArg || '')) { console.error('Usage: node slides.mjs <slides.html> <out.pdf>'); process.exit(2); }
-const { PDFDocument } = createRequire(import.meta.url)('pdf-lib');
+const { PDFDocument, PDFHexString, PDFName } = createRequire(import.meta.url)('pdf-lib');
 
 // How much bigger than on A4 paper: normal text is 21 to 35 px of 720.
 // The compact theme is for much content on one slide: 17 to 27 px.
@@ -50,7 +50,9 @@ const low = `<div class="low">${anchors}<div class="motto">নিজে শি�
 
 const pages = [];
 const intro = (title, sub, info) => `${meta.eyebrow ? `<div class="eyebrow">${esc(meta.eyebrow)}</div>` : ''}<h1${title.length > 34 ? ' class="long"' : ''}>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${info?.length ? `<div class="info">${info.map((item) => `<span>${esc(item)}</span>`).join('')}</div>` : ''}`;
-const author = meta.author ? `<div class="author"><strong>${esc(meta.author)}</strong>${meta.authorInfo ? `<span>${esc(meta.authorInfo)}</span>` : ''}</div>` : '';
+// Without a name the place stays empty, and the PDF says where it is (EGSAuthor below):
+// the EGS staff panel shows the name of the signed-in staff member there.
+const author = meta.author === undefined || meta.author === '' ? '<div class="author place"></div>' : meta.author ? `<div class="author"><strong>${esc(meta.author)}</strong>${meta.authorInfo ? `<span>${esc(meta.authorInfo)}</span>` : ''}</div>` : '';
 pages.push({ kind: 'cover', main: intro(meta.title, meta.sub, meta.info) + author });
 sections.forEach(([, attrs, inner], i) => {
   const part = /class="[^"]*\bpart\b/.test(attrs);
@@ -215,6 +217,12 @@ try {
   if (pdf.getPageCount() !== pages.length) throw new Error(`${pdf.getPageCount()} pages instead of ${pages.length}`);
   pdf.setTitle(`${meta.title}${meta.level ? ` (${meta.level})` : ''} – Eso German Shikhi`);
   pdf.setAuthor('Eso German Shikhi (EGS)'); pdf.setSubject('www.egsbd.org'); pdf.setCreator('egs-brand-kit'); pdf.setProducer('egs-brand-kit');
+  // Parts of the page, from its top left corner. EGS portal: apps/staff_panel/src/pdfAuthor.js.
+  const places = await tab.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((slide, i) => [...slide.querySelectorAll('.author.place')].map((el) => {
+    const r = el.getBoundingClientRect(); const s = slide.getBoundingClientRect(); const part = (value) => Math.round(value * 1e4) / 1e4;
+    return { page: i + 1, x: part((r.left - s.left) / s.width), y: part((r.top - s.top) / s.height), w: part(r.width / s.width), h: part(r.height / s.height) };
+  })));
+  if (places.length) pdf.getInfoDict().set(PDFName.of('EGSAuthor'), PDFHexString.fromText(JSON.stringify(places)));
   const slidesOut = await powerpoint(tab);
   const pptOut = outArg.replace(/\.pdf$/i, '.pptx');
   mkdirSync(dirname(resolve(outArg)), { recursive: true });
