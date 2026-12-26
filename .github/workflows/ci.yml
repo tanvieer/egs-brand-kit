@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
+      - run: npm install --no-audit --no-fund
+        working-directory: skills/egs-brand-kit
       - run: npx playwright install --with-deps chromium
       # Version consistency, SKILL.md, CHANGELOG, then every example must render without overflow.
       - run: npm test

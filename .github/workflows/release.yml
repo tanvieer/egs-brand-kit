@@ -20,6 +20,8 @@ jobs:
           version="$(cat skills/egs-brand-kit/VERSION)"
           test "${GITHUB_REF_NAME}" = "v${version}" || { echo "Tag ${GITHUB_REF_NAME} does not match VERSION ${version}"; exit 1; }
       - run: npm install --no-audit --no-fund
+      - run: npm install --no-audit --no-fund
+        working-directory: skills/egs-brand-kit
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run package

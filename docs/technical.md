@@ -58,7 +58,7 @@ Without internet, the installed version keeps working.
 ## Develop
 
 ```bash
-npm install
+npm install && (cd skills/egs-brand-kit && npm install)
 npx playwright install chromium
 npm run samples   # draw docs/samples again after a design change
 npm test          # versions, SKILL.md, the daily update, every example must fit
