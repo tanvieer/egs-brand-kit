@@ -13,5 +13,5 @@ const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 const zip = path.join(dist, `egs-brand-kit-v${version}.zip`);
 fs.rmSync(zip, { force: true });
-execFileSync('zip', ['-qr', zip, 'egs-brand-kit', '-x', '*.png', '*/.render-*', '*/.DS_Store', '*/.venv/*', '*/node_modules/*', '*/__pycache__/*'], { cwd: path.join(root, 'skills'), stdio: 'inherit' });
+execFileSync('zip', ['-qr', zip, 'egs-brand-kit', '-x', '*.png', '*/.render-*', '*/.DS_Store', '*/.last-update-check', '*/.venv/*', '*/node_modules/*', '*/__pycache__/*'], { cwd: path.join(root, 'skills'), stdio: 'inherit' });
 console.log(zip);

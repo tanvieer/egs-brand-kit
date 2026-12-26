@@ -12,6 +12,7 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ### Added
 - One place for everything the kit makes: `Downloads/EGSBD`, with `posters` by month and `materials/pdf` and `materials/ppt` by level.
+- Daily update: before the first job of a day the skill looks for a new release and installs it. Without internet the installed version keeps working.
 - Both renderers create the folder of the result when it is missing.
 
 ## [2.0.0] - 2026-12-26

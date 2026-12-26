@@ -10,7 +10,7 @@
   "scripts": {
     "samples": "node scripts/build-samples.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs && node scripts/build-samples.mjs --check",
+    "test": "node scripts/check.mjs && node scripts/test-update.mjs && node scripts/build-samples.mjs --check",
     "package": "node scripts/package.mjs"
   },
   "devDependencies": {

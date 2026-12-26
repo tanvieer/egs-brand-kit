@@ -59,7 +59,7 @@ npm.cmd install
 
 3. Open Antigravity and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The picture is saved in `Downloads\EGSBD\posters`.
 
-Run the same commands again to update. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
+The skill updates itself: once a day, before the first job, it looks for a new version here. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
 
 ### Antigravity on Mac
 
@@ -136,8 +136,7 @@ New versions are published as [GitHub releases](https://github.com/tanvieer/egs-
 |---|---|
 | Claude Code plugin | Automatic once auto-update is on, or `/plugin marketplace update egs-brand-kit` |
 | git clone (linked) | `git pull` |
-| `npx skills add` | Run `npx skills add tanvieer/egs-brand-kit` again |
-| Antigravity | Run the install steps again |
+| Antigravity, `npx skills add`, or an unzipped release | By itself, once a day before the first job. At once: ask the agent to update the EGS skill |
 | ChatGPT or claude.ai upload | Upload the new zip. Web apps cannot pull updates by themselves |
 
 ## Use it

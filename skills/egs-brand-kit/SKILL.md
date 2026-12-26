@@ -14,6 +14,13 @@ metadata:
 - Render one file at a time.
 - **Always open and look at the finished file** before you hand it over. If a command fails, show the error; never report a check you did not do.
 
+**Always first, before any other work with this skill:** run `node <skill>/scripts/update.mjs`. It looks for a new version in the EGS repository at most once a day and installs it; the rest of the day it does nothing.
+- `updated`: read this SKILL.md again, then start the work.
+- `current` or `skipped`: start the work.
+- `failed`: say so in one short sentence and go on with the installed version.
+
+Use `--force` only when the user asks for an update check.
+
 **First use on a computer:** when `<skill>/node_modules` is missing, run `npm install` in `<skill>` once (Windows PowerShell: `npm.cmd install`). It needs Node.js 18 or newer; the browser is the installed Chrome or Edge. Save JSON and HTML files as UTF-8.
 
 Fonts (fixed): Inter for Latin text, Hind Siliguri for all Bangla, Newsreader for the title and section headings of PDFs only.
