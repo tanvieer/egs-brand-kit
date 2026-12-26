@@ -46,6 +46,20 @@ jobs:
           python -m pip install --quiet pymupdf fonttools uharfbuzz
           python pdf/scripts/extract/extract.py material.pdf out.html
           python pdf/scripts/extract/check.py material.pdf out.html
+      # The commands staff run, taken from the README, in the PowerShell that Windows comes with.
+      - name: Install the latest release as the README says
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $readme = [IO.File]::ReadAllText("$pwd\README.md") -replace "`r", ""
+          $block = [regex]::Match($readme, '(?s)```powershell\n(\$skills.*?)\n```').Groups[1].Value
+          if (-not $block) { throw 'No install block in the README' }
+          Invoke-Expression $block
+          $skill = "$HOME\.gemini\config\skills\egs-brand-kit"
+          Get-Content "$skill\VERSION"
+          node "$skill\scripts\render.mjs" "$skill\examples\poster.json" "$env:TEMP\egs-test.png"
+          if ($LASTEXITCODE) { throw 'The poster failed' }
+          node "$skill\scripts\update.mjs"
       - name: Keep the results to look at
         run: node scripts/build-samples.mjs
       - uses: actions/upload-artifact@v4

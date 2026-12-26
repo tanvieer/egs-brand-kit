@@ -41,25 +41,50 @@ To draw images, the agent needs Node.js 18+ and Google Chrome or Microsoft Edge.
 
 ### Antigravity on Windows (EGS staff)
 
-You need [Antigravity](https://antigravity.google/), [Node.js](https://nodejs.org/) (the LTS version, all default options) and Google Chrome or Microsoft Edge.
+You need [Antigravity](https://antigravity.google/) and Google Chrome or Microsoft Edge.
 
-1. Close Antigravity. Open **PowerShell** from the Start menu.
-2. Paste this and press Enter. It downloads the latest version, puts it in Antigravity's skills folder and sets it up:
+**The easy way: let Antigravity install it.** Open a chat in Antigravity, copy this whole prompt, paste it and send it. Allow the commands when Antigravity asks.
+
+```text
+Install the EGS poster skill "egs-brand-kit" on this Windows computer from the public repository https://github.com/tanvieer/egs-brand-kit. Do every step yourself in the PowerShell terminal and answer me in simple Bangla.
+
+1. Run "node --version". If Node.js is missing or older than 18, install it with "winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements", then run $env:Path += ";$env:ProgramFiles\nodejs" so this terminal finds it. If winget does not work, ask me to install the LTS version from https://nodejs.org and wait.
+2. Run these commands exactly as they are. They download the latest release into Antigravity's global skills folder:
+   $skills = "$HOME\.gemini\config\skills"
+   $zip = "$env:TEMP\egs-brand-kit.zip"
+   $repo = "https://github.com/tanvieer/egs-brand-kit"
+   $tag = [System.Net.WebRequest]::Create("$repo/releases/latest").GetResponse().ResponseUri.Segments[-1]
+   New-Item -ItemType Directory -Force $skills | Out-Null
+   Invoke-WebRequest "$repo/releases/download/$tag/egs-brand-kit-$tag.zip" -OutFile $zip -UseBasicParsing
+   Expand-Archive $zip $skills -Force
+   cd "$skills\egs-brand-kit"
+   npm.cmd install
+3. Test it with one picture:
+   node "$HOME\.gemini\config\skills\egs-brand-kit\scripts\render.mjs" "$HOME\.gemini\config\skills\egs-brand-kit\examples\poster.json" "$env:TEMP\egs-test.png"
+   Open the picture and check that the Bangla text, the EGS logo and the QR code are there.
+4. If a step fails, show me the error and fix the cause. Do not change any file of the skill, do not write a replacement for it, and never say it works when the test failed.
+5. At the end tell me the installed version (the file VERSION in the skill folder) and that I must restart Antigravity once before I ask for my first poster.
+```
+
+Then restart Antigravity and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The picture is saved in `Downloads\EGSBD\posters`.
+
+The skill updates itself: once a day, before the first job, it looks for a new version here.
+
+**By hand:** install [Node.js](https://nodejs.org/) (the LTS version, all default options), close Antigravity, open **PowerShell** from the Start menu, paste this and press Enter:
 
 ```powershell
 $skills = "$HOME\.gemini\config\skills"
 $zip = "$env:TEMP\egs-brand-kit.zip"
+$repo = "https://github.com/tanvieer/egs-brand-kit"
+$tag = [System.Net.WebRequest]::Create("$repo/releases/latest").GetResponse().ResponseUri.Segments[-1]
 New-Item -ItemType Directory -Force $skills | Out-Null
-$release = Invoke-RestMethod https://api.github.com/repos/tanvieer/egs-brand-kit/releases/latest
-Invoke-WebRequest $release.assets[0].browser_download_url -OutFile $zip -UseBasicParsing
+Invoke-WebRequest "$repo/releases/download/$tag/egs-brand-kit-$tag.zip" -OutFile $zip -UseBasicParsing
 Expand-Archive $zip $skills -Force
 cd "$skills\egs-brand-kit"
 npm.cmd install
 ```
 
-3. Open Antigravity and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The picture is saved in `Downloads\EGSBD\posters`.
-
-The skill updates itself: once a day, before the first job, it looks for a new version here. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
+If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
 
 ### Antigravity on Mac
 
