@@ -22,9 +22,9 @@ const [srcArg, outArg, extra] = process.argv.slice(2);
 if (!srcArg || extra || !/\.pdf$/i.test(outArg || '')) { console.error('Usage: node slides.mjs <slides.html> <out.pdf>'); process.exit(2); }
 const { PDFDocument } = createRequire(import.meta.url)('pdf-lib');
 
-// How much bigger than on A4 paper: normal text is about 30 px of 720, never below 21.
-// The compact theme is for much content on one slide: about 21 px, never below 17.
-const SIZES = { default: [2.6, 2.45, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.72], compact: [1.8, 1.7, 1.6, 1.5, 1.4] };
+// How much bigger than on A4 paper: normal text is 21 to 35 px of 720.
+// The compact theme is for much content on one slide: 17 to 27 px.
+const SIZES = { default: [2.9, 2.75, 2.6, 2.45, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.72], compact: [2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4] };
 
 const stop = (message) => { console.error(`${srcArg}: ${message}`); process.exit(1); };
 const source = readFileSync(srcArg, 'utf8').replace(/^\uFEFF/, '');
@@ -68,13 +68,13 @@ const brand = '<div><strong>Eso German Shikhi</strong><span>এসো জার�
 // Compact: the heading stands in the header, the EGS name in the footer.
 const inHead = (kind) => theme === 'compact' && ['text', 'ask', 'show'].includes(kind);
 const heading = /<h2[^>]*>[\s\S]*?<\/h2>/;
-const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}"><img class="bg" src="background-slide.jpg" alt="">
+const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}">${kind === 'cover' || kind === 'end' ? '<img class="big-logo" src="logo.webp" alt="">' : '<img class="bg" src="background-slide.jpg" alt="">'}
 <div class="top"><img src="logo-head.jpg" alt="">${inHead(kind) ? heading.exec(main)[0] : brand}<span class="where">${kind === 'cover' ? '' : `${esc(meta.header || meta.title)} · ${i + 1} / ${pages.length}`}</span>${meta.level ? `<div class="level">${esc(meta.level)}</div>` : ''}</div>
 <div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' || kind === 'end' ? contact : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
 
 // Photographs every element of every slide and says how it moves.
 async function powerpoint(tab) {
-  await tab.addStyleTag({ content: '.slide:not(.now) { display: none; } html, body, body.shot .slide { background: transparent !important; } body.shot * { visibility: hidden !important; } body.shot .on, body.shot .on * { visibility: visible !important; } body.shot .ask .on.answer, body.shot .ask .on div.answer, body.shot .ask .on p.answer { visibility: hidden !important; }' });
+  await tab.addStyleTag({ content: '.slide:not(.now) { display: none; } html, body, body.shot .slide { background: transparent !important; } body.shot * { visibility: hidden !important; } body.shot .on, body.shot .on * { visibility: visible !important; }' });
   const list = pages.map((page, i) => ({ ...page, i })).filter(({ kind }) => kind !== 'show');
   const out = [];
   for (const [n, { kind, i, label, still }] of list.entries()) {
@@ -135,7 +135,7 @@ async function powerpoint(tab) {
     const put = async (k) => pictures.push(await shot(k)) - 1;
     const auto = { auto: true, effects: [] };
     for (const [k, unit] of units.entries()) {
-      if (unit.empty || unit.only) continue;
+      if (unit.empty) continue;
       const picture = await put(k); asked[k] = picture;
       if (unit.mode === 'auto') auto.effects.push({ picture, effect: unit.effect, delay: 60 * auto.effects.length });
       if (unit.mode === 'click') steps.push({ effects: [{ picture, effect: unit.effect }] });
@@ -147,10 +147,9 @@ async function powerpoint(tab) {
       let joined = false;
       for (const [k, unit] of units.entries()) {
         if (!unit.answer) continue;
-        const effects = [{ picture: await put(k), effect: unit.only ? 'rise' : 'fade' }];
-        if (!unit.only) effects.push({ picture: asked[k], effect: 'out' });
+        const effects = [{ picture: await put(k), effect: 'fade' }, { picture: asked[k], effect: 'out' }];
         // The explanation comes with the answer right above it.
-        if (unit.only && joined) steps.at(-1).effects.push({ ...effects[0], delay: 150 }); else steps.push({ effects });
+        if (unit.only && joined) steps.at(-1).effects.push(...effects.map((item) => ({ ...item, delay: 150 }))); else steps.push({ effects });
         joined = !unit.only;
       }
     }
@@ -169,8 +168,10 @@ try {
   const lost = await tab.evaluate(() => [...document.images].filter((img) => !img.complete || !img.naturalWidth).map((img) => img.getAttribute('src')));
   if (lost.length) throw new Error(`picture missing: ${[...new Set(lost)].join(', ')}`);
   await tab.evaluate(() => Promise.all([...document.fonts].map((face) => face.load())));
-  // The biggest text size that fits, slide by slide.
-  const full = await tab.evaluate((sizes) => [...document.querySelectorAll('.slide')].flatMap((slide, i) => {
+  // The biggest text size that fits, slide by slide, then the space that is left goes between the lines.
+  const { full, empty } = await tab.evaluate((sizes) => {
+    const empty = [];
+    const full = [...document.querySelectorAll('.slide')].flatMap((slide, i) => {
     const main = slide.querySelector('.main');
     const fit = slide.querySelector('.fit');
     const area = slide.querySelector('.area');
@@ -178,13 +179,31 @@ try {
       && (!fit || slide.classList.contains('part') || fit.getBoundingClientRect().height <= area.getBoundingClientRect().height + 1)
       && [...slide.querySelectorAll('.table, .fit li, .fit td, .cards > div')].every((el) => el.scrollWidth <= el.clientWidth + 2);
     if (!fit) return fits() ? [] : [i];
-    for (const size of sizes) { fit.style.zoom = size; if (fits()) return []; }
-    return [i];
-  }), SIZES[theme]);
+    slide.querySelectorAll('ul.cols').forEach((list) => list.style.setProperty('--rows', Math.ceil(list.children.length / 2)));
+    // Lines that break: a little smaller text without them reads better.
+    const breaks = () => [...fit.querySelectorAll('li, td, th, h4, .answer')].reduce((sum, el) => {
+      const style = getComputedStyle(el);
+      return sum + Math.max(0, Math.round((el.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / parseFloat(style.lineHeight)) - 1);
+    }, 0);
+    const tries = sizes.filter((size) => { fit.style.zoom = size; return fits(); }).map((size) => { fit.style.zoom = size; return { size, breaks: breaks() }; });
+    if (!tries.length) return [i];
+    const near = tries.filter(({ size }) => size >= tries[0].size * 0.74);
+    const least = Math.min(...near.map((item) => item.breaks));
+    fit.style.zoom = near.find((item) => item.breaks === least).size;
+    let low = 0; let high = 2;
+    const air = (value) => { fit.style.setProperty('--air', value); return fits(); };
+    for (let n = 0; n < 8; n += 1) { const middle = (low + high) / 2; if (air(middle)) low = middle; else high = middle; }
+    air(low);
+    if (!slide.classList.contains('part') && !slide.classList.contains('ask') && fit.getBoundingClientRect().height < area.getBoundingClientRect().height * 0.7) empty.push(i);
+    return [];
+    });
+    return { full, empty };
+  }, SIZES[theme]);
   if (full.length) {
     process.exitCode = 3;
     throw new Error(`TOO MUCH FOR ONE SLIDE, nothing saved: ${full.map((i) => `"${pages[i].label || meta.title}"`).join(', ')}. Shorten it or split it into two slides.`);
   }
+  if (empty.length) console.log(`MUCH EMPTY SPACE: ${empty.map((i) => `page ${i + 1} (${pages[i].label})`).join(', ')}. Add examples or join it with the next slide.`);
   const pdf = await PDFDocument.load(await tab.pdf({ preferCSSPageSize: true, printBackground: true, tagged: false }));
   if (pdf.getPageCount() !== pages.length) throw new Error(`${pdf.getPageCount()} pages instead of ${pages.length}`);
   pdf.setTitle(`${meta.title}${meta.level ? ` (${meta.level})` : ''} – Eso German Shikhi`);

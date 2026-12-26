@@ -71,8 +71,8 @@ You can also say where you want to post it:
 
 The AI asks which design you want:
 
-- **Default:** big text, easy to read on a phone.
-- **Compact:** smaller text, more on one slide. Good for grammar tables and long word lists.
+- **Default:** big text, easy to read on a phone. Best for most classes.
+- **Compact:** smaller text, more on one slide. Only when you have a lot of content, for example long word lists.
 
 You always get two files with the same slides:
 

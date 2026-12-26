@@ -149,7 +149,7 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Always hand over both.
 
-**Always ask first which design the user wants, unless they already said it:** "Default না Compact design চান?" (in their language, with this explanation). Do not choose for them.
+**Always ask first which design the user wants, unless they already said it**, in their language, and say which one you recommend. Recommend Default. Recommend Compact only when there is really much content: long word lists (more than about 8 words that belong together), big grammar tables, or long exercises. The user decides.
 
 | Design | `theme` | For |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.
 
 | For | Write |
 | --- | --- |
-| Start of a new part of the lesson | `<section class="part">` with only the `h2` |
+| Start of a new part of the lesson | `<section class="part"><h2><b>1</b>Wortschatz</h2><p>what comes, one short line</p></section>` |
 | Two things side by side | `<div class="two"><div class="box">…</div><div class="box">…</div></div>` |
 | List in two columns (many short sentences) | `<ul class="num cols">` |
 | Picture from the user | `<img src="bild.jpg">`, next to the HTML file. Never a generated one with text in it |
@@ -195,6 +195,7 @@ Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.
 - **Answers stay hidden first.** In the PDF such a slide becomes two pages, the question and then the solution. In PowerPoint it is one slide and a click shows the solution. Write the slide only once.
 - In PowerPoint, list items, table rows and boxes come one by one with a click. `<section class="still">` shows everything at once.
 - Default: one idea on a slide, about 6 lines or a table with 6 rows. Compact: about 12 lines or 12 rows, side by side in `div.two` where it helps; do not leave its slides half empty. When the user wants the other design of a finished lesson, change `theme`, split or join the slides, and save it with `-compact` or `-default` at the end of the name. "TOO MUCH FOR ONE SLIDE" means nothing was saved: split the slide.
+- No half empty slides. Text and spacing grow by themselves to fill a slide, but one or two short lines stay thin. When the renderer says "MUCH EMPTY SPACE", or a page looks empty, add examples, a tip, a picture from the user or a second column, or join two slides, and render again. When several Compact slides are not full, use Default.
 - A good lesson: goals, new words, rule with examples, quiz, exercise, homework.
 - The elements in PowerPoint are pictures, so that Bangla looks right on every computer. The text cannot be typed over there: change the HTML file and render again. Say this when the user wants to edit it.
 
