@@ -53,6 +53,12 @@ for (const file of fs.readdirSync(path.join(skill, 'examples')).filter((f) => f.
   if (!fs.existsSync(path.join(root, 'docs', 'samples', file.replace(/\.json$/, '.png')))) fail(`${file}: no docs/samples image (run npm run samples)`);
 }
 
+// The install prompt for Antigravity must hold the same commands as the block that CI runs on Windows.
+const readme = read('README.md').replace(/\r/g, '');
+const install = (readme.match(/```powershell\n(\$skills[\s\S]*?)\n```/) || [])[1];
+const prompt = (readme.match(/```text\n(Install the EGS[\s\S]*?)\n```/) || [])[1];
+if (!install || !prompt || !prompt.includes(install.replace(/^/gm, '   '))) fail('README.md: the install prompt and the PowerShell block differ');
+
 if (errors.length) {
   console.error(errors.map((e) => `- ${e}`).join('\n'));
   process.exit(1);
