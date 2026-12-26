@@ -41,7 +41,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ivor
 
 .bg-glow { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 100% 0, rgba(242, 201, 76, .24), rgba(242, 201, 76, 0) calc(var(--u) * 411)); }
-.bg-logo { position: absolute; left: 50%; top: 50%; width: 93.3vmin; height: 93.3vmin; transform: translate(-50%, -50%); opacity: .105; pointer-events: none; }
+.bg-logo { position: absolute; left: 50%; top: 50%; width: 93.3vmin; height: 93.3vmin; transform: translate(-50%, -50%); opacity: .18; pointer-events: none; }
 
 /* Header: always the logo, the English and the Bangla name. */
 .head { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 22); flex: none; }

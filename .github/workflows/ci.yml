@@ -45,6 +45,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           node pdf/scripts/render.mjs examples/material.html material.pdf
+          node pdf/scripts/slides.mjs examples/slides.html slides.pdf
           python -m pip install --quiet pymupdf fonttools uharfbuzz
           python pdf/scripts/extract/extract.py material.pdf out.html
           python pdf/scripts/extract/check.py material.pdf out.html
@@ -70,3 +71,5 @@ jobs:
           path: |
             docs/samples/*.png
             skills/egs-brand-kit/material.pdf
+            skills/egs-brand-kit/slides.pdf
+            skills/egs-brand-kit/slides.pptx

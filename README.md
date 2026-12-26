@@ -1,6 +1,6 @@
 # EGS brand kit
 
-Make posters, announcements, quizzes and study material for **Eso German Shikhi** with AI. You write what you need in a chat, and you get a finished picture or PDF. The design, the logo and the QR code are always the same, so you do not need any design skills.
+Make posters, announcements, quizzes, class slides and study material for **Eso German Shikhi** with AI. You write what you need in a chat, and you get a finished picture, PDF or PowerPoint file. The design, the logo and the QR code are always the same, so you do not need any design skills.
 
 - [Install it](#install-it) (only once)
 - [Make a poster](#make-a-poster)
@@ -14,6 +14,10 @@ Make posters, announcements, quizzes and study material for **Eso German Shikhi*
 | Quiz answer | Story | Study material (PDF) |
 |---|---|---|
 | ![Quiz answer](docs/samples/quiz-answer.png) | ![Story](docs/samples/poster-en-story.png) | ![Study material PDF](docs/samples/material.png) |
+
+| Class slides (PDF and PowerPoint) | Question | Answer |
+|---|---|---|
+| ![Class slides](docs/samples/slides-1.png) | ![Question slide](docs/samples/slides-7.png) | ![Answer slide](docs/samples/slides-8.png) |
 
 The texts in these pictures are only examples.
 
@@ -44,6 +48,7 @@ Write in the Antigravity chat what you need. Bangla, English and German all work
 - "Now make the answer post for this quiz"
 - "Make an EGS vocabulary PDF for A2 with these words: ..."
 - "Change this PDF to the EGS design"
+- "A2 class-এর জন্য EGS slide বানাও: Perfekt mit sein, সাথে ৫টা quiz"
 
 **Always write the date, time, batch and fee yourself.** To change something, just say it in the chat: "Change the time to 9 pm".
 
@@ -58,6 +63,15 @@ You can also say where you want to post it:
 
 **Before you post, read the picture once.** Check the names, dates, times and fees.
 
+### Class slides
+
+You always get two files with the same slides:
+
+- **PowerPoint:** with animations. Click once for the next line, the next word or the answer.
+- **PDF:** opens everywhere, also on a phone. The answer is on the page after the question.
+
+You cannot type in the PowerPoint file. To change a slide, tell the AI: "Change the second quiz on the slides".
+
 ## Find your files
 
 Open your **Downloads** folder. Inside is a folder named **EGSBD**:
@@ -65,9 +79,10 @@ Open your **Downloads** folder. Inside is a folder named **EGSBD**:
 | What | Where |
 |---|---|
 | Posters, announcements, quizzes | `Downloads > EGSBD > posters`, sorted by month |
-| PDFs | `Downloads > EGSBD > materials > pdf`, sorted by level |
+| Study material (PDF) | `Downloads > EGSBD > materials > pdf`, sorted by level |
+| Class slides (PDF and PowerPoint) | `Downloads > EGSBD > materials > slide`, sorted by level |
 
-Do not delete the `source` folders inside. The AI needs them to change a poster later.
+Do not delete the `source` folders inside. The AI needs them to change something later.
 
 ## Fix a problem
 
@@ -130,7 +145,7 @@ Open the picture. The Bangla text, the EGS logo and the QR code must be there. "
 
 **4. Finish.** Tell the user the installed version (the file `VERSION` in the skill folder), and that they must close and open Antigravity once. If a step failed, show the error and fix the cause; never say that it works when the test failed.
 
-Never change a file of the skill and never write a replacement for it. To make posters or PDFs, read and follow `SKILL.md` in the installed folder.
+Never change a file of the skill and never write a replacement for it. To make posters, slides or PDFs, read and follow `SKILL.md` in the installed folder.
 
 ---
 

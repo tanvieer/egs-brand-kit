@@ -2,7 +2,7 @@
 
 For people who install the kit in another AI agent or change the kit itself. EGS staff only need the [README](../README.md).
 
-An [Agent Skill](https://agentskills.io): the agent writes a JSON or HTML file with the text, and the scripts draw the PNG or PDF from one template. It needs Node.js 18+ and Google Chrome or Microsoft Edge.
+An [Agent Skill](https://agentskills.io): the agent writes a JSON or HTML file with the text, and the scripts draw the PNG, PDF or PowerPoint file from one template. It needs Node.js 18+ and Google Chrome or Microsoft Edge.
 
 ## Install
 
@@ -40,7 +40,7 @@ The menus change from time to time, and your plan or workspace admin may not all
 
 ## Extra setup for converting old PDFs
 
-Posters and new PDFs do not need this. Converting an old PDF also needs [Python](https://www.python.org/downloads/). The agent sets up the rest by itself, as described in [`SKILL.md`](../skills/egs-brand-kit/SKILL.md#c-convert-an-old-pdf-to-the-egs-design).
+Posters and new PDFs do not need this. Converting an old PDF also needs [Python](https://www.python.org/downloads/). The agent sets up the rest by itself, as described in [`SKILL.md`](../skills/egs-brand-kit/SKILL.md#d-convert-an-old-pdf-to-the-egs-design).
 
 ## Updates
 
@@ -70,6 +70,7 @@ npm run package   # dist/egs-brand-kit-vX.Y.Z.zip
 ```bash
 node scripts/render.mjs post.json post.png
 node pdf/scripts/render.mjs material.html material.pdf
+node pdf/scripts/slides.mjs slides.html slides.pdf   # also slides.pptx
 ```
 
 How to change the design and publish a release: [CONTRIBUTING.md](../CONTRIBUTING.md).
