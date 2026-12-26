@@ -7,7 +7,7 @@
 //   <!-- {"title":"Konjunktiv II","eyebrow":"Grammatik","level":"A2","sub":"..."} -->
 // The frame (background logo, header, footer, QR) is drawn once and shared by
 // every page, so the file stays small.
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -94,6 +94,7 @@ async function render(srcArg, outArg) {
   for (const sheet of await clean.copyPages(pdf, pdf.getPageIndices())) clean.addPage(sheet);
   clean.setTitle(`${meta.title}${meta.level ? ` (${meta.level})` : ''} – Eso German Shikhi`);
   clean.setAuthor('Eso German Shikhi (EGS)'); clean.setSubject('www.egsbd.org'); clean.setCreator('egs-brand-kit'); clean.setProducer('egs-brand-kit');
+  mkdirSync(dirname(outArg), { recursive: true });
   writeFileSync(outArg, await clean.save({ useObjectStreams: true }));
   console.log(`${outArg}: ${clean.getPageCount()} pages`);
 }

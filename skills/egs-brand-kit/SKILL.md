@@ -2,12 +2,12 @@
 name: egs-brand-kit
 description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # EGS brand kit
 
-`<skill>` is the folder of this file. Run all commands in the terminal. Write your input files (JSON, HTML) and the results in the user's working folder, never inside the skill.
+`<skill>` is the folder of this file. Run all commands in the terminal. Everything you make goes into the folders under "Where to save", never inside the skill.
 
 - **Never** write your own design, CSS, colours, fonts or layout, and **never** use an image generator for EGS material: it breaks Bangla letters and the QR code. The scripts draw everything.
 - **Never** change or leave out the header, the background logo, the footer or the QR code, and never edit the templates for one document.
@@ -18,6 +18,32 @@ metadata:
 
 Fonts (fixed): Inter for Latin text, Hind Siliguri for all Bangla, Newsreader for the title and section headings of PDFs only.
 Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram group t.me/+MMwH5QZbOEU5ZTVl, "নিজে শিখি, অন্যকে শেখাই" ESTD 2019, QR code to https://linktr.ee/egsbd.
+
+## Where to save
+
+Always save in the folder `EGSBD` in the user's Downloads folder (Mac: `~/Downloads/EGSBD`, Windows: `$HOME\Downloads\EGSBD`), whatever folder is open. Only another place that the user names comes first.
+
+```text
+Downloads/EGSBD/
+  posters/                 every image: poster, announcement, quiz, quiz answer
+    2027-01/               year and month of today
+      2027-01-05-a1-admission-square.png
+      source/              the JSON files, same names
+  materials/
+    pdf/                   every PDF, new or converted
+      A1/                  level: A1, A2, B1, B2, or General
+        a1-kapitel-3-wortschatz.pdf
+        source/            the HTML files, same names
+    ppt/                   every PowerPoint file, in the same level folders
+```
+
+- Missing folders: create them. The two render scripts create the folder of the result by themselves.
+- Names: small Latin letters, digits and hyphens, no spaces and no Bangla. Images: `date-topic-size.png`, a quiz answer `date-topic-answer-size.png`.
+- Never overwrite a finished file of another post: add `-2`, `-3`. A correction of the same file replaces it.
+- Only finished files stay there. Put test pictures and page pictures in a temporary folder.
+- Never move or delete other files in Downloads.
+- This skill has no PowerPoint maker. Say so when the user asks for one; do not invent a design.
+- At the end tell the user the full path of every file.
 
 ## Text rules
 
@@ -70,7 +96,7 @@ Ask only for what is missing: type, size, language, text.
 }
 ```
 
-2. `node <skill>/scripts/render.mjs post.json post.png`
+2. `node <skill>/scripts/render.mjs <JSON file> <PNG file>`, with the paths from "Where to save".
 3. Long text is made smaller by itself. Exit code 3 or a red "TEXT DOES NOT FIT" bar: shorten the text or take a taller size. Never hand over an image with that bar.
 
 For several sizes change only `size`. After a quiz, offer the answer post.
@@ -93,7 +119,7 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 `title` is required. `header` is the short name next to the page number (default: the title). Leave `level` out when there is none.
 
-2. `node <skill>/pdf/scripts/render.mjs in.html out.pdf`
+2. `node <skill>/pdf/scripts/render.mjs <HTML file> <PDF file>`, with the paths from "Where to save".
 3. Look at every page as a picture (`pdftoppm -r 80 -png out.pdf page`; without pdftoppm open the PDF itself).
 
 | For | Write |
@@ -116,4 +142,4 @@ Once per computer, in `<skill>`: `python3 -m venv .venv`, then `.venv/bin/pip in
 1. `<skill>/.venv/bin/python <skill>/pdf/scripts/extract/extract.py old.pdf material.html` takes the text exactly, also Bangla with a broken text layer. Words it cannot prove are marked with ⟦ ⟧ or ⟨ ⟩: read those from the picture of the page. A scanned PDF gives an empty file: type the text from the page pictures and read it back line by line.
 2. Fill in the JSON line. Remove the old cover, logo, header and footer. Compare every page with the old one and repair the structure: rows or questions cut by a page break, mixed columns, headings, header rows as `th`.
 3. `<skill>/.venv/bin/python <skill>/pdf/scripts/extract/check.py old.pdf material.html` must say 0 missing and 0 extra. Do not shorten, translate or correct anything; tell the user about mistakes in the old text. Tell the user every word you could not read, never guess.
-4. Render as in B and look at every page.
+4. Render as in B and look at every page. Leave the old PDF where it is. Delete the `.dropped.txt` file that step 1 made.
