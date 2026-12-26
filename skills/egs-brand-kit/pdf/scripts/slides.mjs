@@ -193,9 +193,8 @@ try {
     }, 0);
     const tries = sizes.filter((size) => { fit.style.zoom = size; return fits(); }).map((size) => { fit.style.zoom = size; return { size, breaks: breaks() }; });
     if (!tries.length) return [i];
-    const near = tries.filter(({ size }) => size >= tries[0].size * 0.74);
-    const least = Math.min(...near.map((item) => item.breaks));
-    fit.style.zoom = near.find((item) => item.breaks === least).size;
+    // Long sentences break anyway: then the text stays big.
+    fit.style.zoom = (tries.find(({ size, breaks: n }) => n === 0 && size >= tries[0].size * 0.74) || tries[0]).size;
     let low = 0; let high = 2;
     const air = (value) => { fit.style.setProperty('--air', value); return fits(); };
     for (let n = 0; n < 8; n += 1) { const middle = (low + high) / 2; if (air(middle)) low = middle; else high = middle; }

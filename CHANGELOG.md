@@ -8,6 +8,10 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+### Fixed
+- Class slides: a grey square around the logo on the first and the last slide in Preview on the Mac. It was the soft shadow.
+- Slides with long sentences use bigger text, and headings inside a box keep a distance from the text above.
+
 ## [2.3.0] - 2026-12-26
 
 ### Added
