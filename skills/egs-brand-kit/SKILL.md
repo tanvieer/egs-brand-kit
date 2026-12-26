@@ -1,97 +1,115 @@
 ---
 name: egs-brand-kit
-description: Make Eso German Shikhi (EGS) social media graphics that always look the same - announcements, daily quizzes, quiz answers and posters for Facebook, Instagram, Telegram and WhatsApp - with the EGS logo, www.egsbd.org and facebook.com/esogermanshikhi on every image. Use whenever someone asks for an EGS post, banner, poster, notice, quiz card, admission or class announcement, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona").
-license: MIT (code). The EGS name and logo are not licensed; see NOTICE.md in the repository.
+description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "1.0.1"
-  repository: https://github.com/tanvieer/egs-brand-kit
+  version: "2.0.0"
 ---
 
 # EGS brand kit
 
-Every EGS graphic comes from ONE template (`templates/post.html` + `templates/brand.css`). You only write a small JSON file with the text; the script draws the image. This is what keeps every post on the same theme, so:
+`<skill>` is the folder of this file. Run all commands in the terminal. Write your input files (JSON, HTML) and the results in the user's working folder, never inside the skill.
 
-- **Never** write your own HTML, CSS, colours, fonts or layout for an EGS post, and never edit the template for a single post.
-- **Never** remove or change the header (logo, "Eso German Shikhi", "এসো জার্মান শিখি") or the footer (www.egsbd.org, facebook.com/esogermanshikhi, the three-colour strip).
-- If the template really cannot show something, say so and suggest a change to the kit itself (a new version), do not work around it.
+- **Never** write your own design, CSS, colours, fonts or layout, and **never** use an image generator for EGS material: it breaks Bangla letters and the QR code. The scripts draw everything.
+- **Never** change or leave out the header, the background logo, the footer or the QR code, and never edit the templates for one document.
+- Render one file at a time.
+- **Always open and look at the finished file** before you hand it over. If a command fails, show the error; never report a check you did not do.
 
-## 0. Check for updates (once per session, never blocks)
+Fonts (fixed): Inter for Latin text, Hind Siliguri for all Bangla, Newsreader for the title and section headings of PDFs only.
+Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram group t.me/+MMwH5QZbOEU5ZTVl, "নিজে শিখি, অন্যকে শেখাই" ESTD 2019, QR code to https://linktr.ee/egsbd.
 
-```bash
-node <skill-dir>/scripts/check-update.mjs
-```
+## Text rules
 
-It prints the installed and the newest version. If `updateAvailable` is true, tell the user in one line and show the `howToUpdate` command; then carry on with the installed version. No network: it says so and you carry on.
+- Bangla **আপনি** (never তুমি), German **Sie** (never du) when you address students.
+- Bangla in Bangla script, never in Latin letters. Course words stay English: batch, class, quiz, online, model test, Course fee.
+- Bangla posts use Bangla digits (১৩ জানুয়ারি ২০২৭, রাত ৯:৩০, ৳১৮,০০০). Times are Bangladesh time; add "(GMT+6)" in English and German posts.
+- No emoji. No rows of exclamation marks.
+- Dates, fees, batch codes and times only from the user. Never invent them; ask.
+- Links in the content: only www.egsbd.org pages.
 
-## 1. Ask only what is missing
+# A. Images: poster, announcement, quiz
 
-You need: **type**, **size**, **language** and the **text**. Take what the request already says; ask for the rest in one short question.
+Ask only for what is missing: type, size, language, text.
 
 | Type | Use for |
-|---|---|
+| --- | --- |
 | `announcement` | Admission open, class change, holiday, exam date, any notice |
-| `quiz` | Daily quiz (question + 2-4 options). Add `answer` to make the answer post |
-| `poster` | Course or batch promotion, events, big headline posts |
+| `quiz` | Question with 2 to 4 options. With `answer` it becomes the answer post |
+| `poster` | Course or batch promotion, events |
 
 | Size | Pixels | Where |
-|---|---|---|
-| `square` (default) | 1080 x 1080 | Facebook / Instagram feed |
-| `portrait` | 1080 x 1350 | Feed, more room for text |
-| `story` | 1080 x 1920 | Story, Reels cover, WhatsApp status |
-| `landscape` | 1200 x 630 | Link preview, Telegram, Facebook event cover |
+| --- | --- | --- |
+| `square` (default) | 1080 x 1080 | Feed |
+| `portrait` | 1080 x 1350 | Feed, more room |
+| `story` | 1080 x 1920 | Story, WhatsApp status |
+| `landscape` | 1200 x 630 | Link preview, Telegram, event cover. Little room: title, one short sentence, at most 2 details or a call to action |
 
-Language `lang`: `bn` (default), `en` or `de`. Default kicker and quiz call-to-action come in that language.
-
-## 2. Write the data JSON
-
-Save it anywhere (for example `post.json`). Fields, all optional unless marked:
+1. Write a JSON file. All fields are optional except the title (a quiz needs the question and options). Examples: `<skill>/examples/`.
 
 ```json
 {
   "type": "announcement | quiz | poster",
   "size": "square | portrait | story | landscape",
   "lang": "bn | en | de",
-  "badge": "Short tag top right, e.g. A1 or B2 DAF",
-  "kicker": "Small line above the title (default per type)",
-  "title": "Main headline (required except for a pure quiz)",
-  "titleAccent": "Second headline line in EGS blue",
+  "badge": "Tag at the top right, e.g. A1",
+  "kicker": "Small line above the title (has a default)",
+  "title": "Headline, up to about 8 words",
+  "titleAccent": "Second headline line in blue",
   "body": "One or two sentences",
-  "chips": ["A1", "A2", "B1", "B2"],
-  "details": [{ "label": "Class শুরু", "value": "১৩ জানুয়ারি ২০২৭" }],
-  "ctaLabel": "Small line above the call to action, e.g. আবেদন করুন",
-  "cta": "The call to action, e.g. www.egsbd.org/courses",
-  "note": "Small print at the end",
-
-  "level": "Quiz level shown next to the question when there is no badge",
-  "question": "Quiz sentence, e.g. ___ Tisch ist neu.",
+  "chips": ["A1", "A2"],
+  "details": [{ "label": "সময়", "value": "রাত ৯:৩০" }],
+  "ctaLabel": "Small line above the call to action",
+  "cta": "www.egsbd.org/courses",
+  "note": "Small print",
+  "level": "Quiz level, when there is no badge",
+  "question": "___ Tisch ist neu.",
   "options": ["Der", "Die", "Das", "Den"],
   "answer": 0,
-  "explanation": "Shown only with answer: why it is right"
+  "explanation": "Why it is right; shown only with answer"
 }
 ```
 
-Ready examples for every type are in `examples/` (copy one and change the text).
+2. `node <skill>/scripts/render.mjs post.json post.png`
+3. Long text is made smaller by itself. Exit code 3 or a red "TEXT DOES NOT FIT" bar: shorten the text or take a taller size. Never hand over an image with that bar.
 
-## 3. Render and look
+For several sizes change only `size`. After a quiz, offer the answer post.
 
-```bash
-node <skill-dir>/scripts/render.mjs post.json post.png
+# B. PDF: study material
+
+1. Write one HTML file. First a JSON comment, then plain HTML: no `<html>`, `<head>`, `<body>`, styles, title or header, the script adds them.
+
+```html
+<!-- {"title":"Gute Reise!","eyebrow":"Wortschatz · Kapitel 1","level":"B1","sub":"Redemittel und Übungen","header":"Wortschatz B1 · Kapitel 1"} -->
+<h2><b>1.</b> Wortschatz</h2>
+<table>
+<tr><th>Deutsch</th><th>English</th><th>বাংলা</th><th>Beispiel</th></tr>
+<tr><td>der Himmel</td><td>sky</td><td>আকাশ</td><td>Der Himmel ist heute blau.</td></tr>
+</table>
+<h2><b>2.</b> Übungen</h2>
+<h4><b>1.</b> Was bedeutet „der Himmel“?</h4>
+<ul class="opt"><li><b class="no">A)</b> Erde</li><li class="right"><b class="no">B)</b> আকাশ</li></ul>
 ```
 
-- Needs Node 18+ and Playwright **or** Google Chrome. If neither is found, the error says how to install.
-- The script shrinks long text to fit. Exit code 3 (or a red "TEXT DOES NOT FIT" bar on the image) means it still does not fit: shorten the text or use a taller size. Never ship an image with that bar.
-- **Always open the PNG and look at it** before you hand it over: no cut words, no overlap, Bangla letters complete.
+`title` is required. `header` is the short name next to the page number (default: the title). Leave `level` out when there is none.
 
-## 4. Copy rules (EGS house style)
+2. `node <skill>/pdf/scripts/render.mjs in.html out.pdf`
+3. Look at every page as a picture (`pdftoppm -r 80 -png out.pdf page`).
 
-- Address students formally: Bangla **আপনি** (never তুমি), German **Sie** (never du).
-- Bangla in Bangla script, never Banglish in Latin letters. Keep English UI and course words in English: batch, class, Quiz, online, model test, Course fee.
-- Use Bangla digits in Bangla posts (১৩ জানুয়ারি ২০২৭, রাত ৯:৩০, ৳১৮,০০০). Times are Bangladesh time; add "(GMT+6)" in English or German posts.
-- Links on the image: only `www.egsbd.org` paths and `facebook.com/esogermanshikhi`. Never other domains.
-- **No emoji** anywhere on the image. No exclamation-mark chains, no ALL CAPS sentences.
-- Short: title up to about 8 words, body up to 2 sentences, at most 4 details.
-- Facts (dates, fees, batch codes, times) only from the user or from www.egsbd.org; never invent them. If unsure, ask.
+| For | Write |
+| --- | --- |
+| Section, part, question | `h2`, `h3`, `h4`; a number in it goes in `<b>1.</b>` |
+| Lists | `ul` (gold dots), `ul.num` with `<b class="no">1.</b>`, `ul.check` (empty tick boxes) |
+| Answer options | `ul.opt` (2 columns), `ul.opt.x3`, `ul.opt.x4` for short ones, `ul.num` for long ones; `li.right` marks the correct one |
+| Table | `table`; a first row of only `th` repeats on every page. `table.plain`: first column not bold |
+| Framed text, hint | `div.box` (`box long` may break over pages), `div.tip` |
+| Cards | `div.cards` (2 across, `x3`, `x4`, `x5`) with one `div` per card; word cards: `<div class="word"><small>001</small><b>Wort</b>অর্থ</div>` |
+| Two columns, new page, block that stays together | `div.cols`, `div.break`, `div.keep` |
+| Blank to fill in | `______` |
 
-## 5. Deliver
+"TOO WIDE" means a table does not fit: shorten a column or split the table. Real German quotation marks „…“.
 
-Give the PNG path(s). For a quiz, offer the answer post too (same JSON plus `answer` and `explanation`, kicker "Quiz-এর উত্তর" / "Quiz answer" / "Auflösung"). For a post that needs several sizes, render each size from the same JSON by changing `size` only.
+# C. Convert an old PDF to the EGS design
+
+1. `<skill>/.venv/bin/python <skill>/pdf/scripts/extract/extract.py old.pdf material.html` takes the text exactly, also Bangla with a broken text layer. Words it cannot prove are marked with ⟦ ⟧ or ⟨ ⟩: read those from the picture of the page. A scanned PDF gives an empty file: type the text from the page pictures and read it back line by line.
+2. Fill in the JSON line. Remove the old cover, logo, header and footer. Compare every page with the old one and repair the structure: rows or questions cut by a page break, mixed columns, headings, header rows as `th`.
+3. `<skill>/.venv/bin/python <skill>/pdf/scripts/extract/check.py old.pdf material.html` must say 0 missing and 0 extra. Do not shorten, translate or correct anything; tell the user about mistakes in the old text. Tell the user every word you could not read, never guess.
+4. Render as in B and look at every page.

@@ -1,6 +1,6 @@
 # EGS brand kit
 
-An [Agent Skill](https://agentskills.io) that makes **Eso German Shikhi** social media graphics on one fixed brand theme: announcements, daily quizzes, quiz answers and posters for Facebook, Instagram, Telegram and WhatsApp. Every image carries the EGS logo, **www.egsbd.org** and **facebook.com/esogermanshikhi**.
+An [Agent Skill](https://agentskills.io) that makes everything **Eso German Shikhi** publishes on one fixed brand theme: announcements, daily quizzes, quiz answers and posters for Facebook, Instagram, Telegram and WhatsApp, and study material as A4 PDF. Every image and every PDF page carries the EGS logo, the website, the social links and the Linktree QR code.
 
 You tell your AI agent what to post. The agent writes a small JSON file with the text, and the kit draws the image from a single template. Because no agent designs from scratch, every post looks the same.
 
@@ -28,9 +28,10 @@ Every image below was made by this kit from the JSON files in [`skills/egs-brand
 | | Options |
 |---|---|
 | Types | `announcement`, `quiz` (with an answer post), `poster` |
+| PDF | New study material, or an old PDF converted to the EGS design, A4 |
 | Sizes | `square` 1080x1080, `portrait` 1080x1350, `story` 1080x1920, `landscape` 1200x630 |
 | Languages | Bangla (`bn`), English (`en`), German (`de`) |
-| Always on the image | Logo, "Eso German Shikhi", "এসো জার্মান শিখি", www.egsbd.org, facebook.com/esogermanshikhi, the tagline and the three-colour strip |
+| Always on it | Logo, "Eso German Shikhi", "এসো জার্মান শিখি", faint logo background, egsbd.org, Facebook, Instagram, Telegram group, Linktree QR code, the tagline and the three-colour strip |
 
 ## Install
 
@@ -88,7 +89,15 @@ npm install -g playwright
 npx playwright install chromium
 ```
 
-If Google Chrome is already installed, the kit uses it, and this step is optional.
+If Google Chrome is already installed, the kit uses it for images, and this step is optional.
+
+For study material PDFs, Playwright is needed, and one package inside the skill folder. To convert old PDFs, add the Python packages too:
+
+```bash
+cd skills/egs-brand-kit          # the folder with SKILL.md
+npm install
+python3 -m venv .venv && .venv/bin/pip install pymupdf fonttools uharfbuzz
+```
 
 ## Updates
 
@@ -101,8 +110,6 @@ New versions are published as [GitHub releases](https://github.com/tanvieer/egs-
 | `npx skills add` | Run `npx skills add tanvieer/egs-brand-kit` again |
 | ChatGPT or claude.ai upload | Upload the new zip. Web apps cannot pull updates by themselves |
 
-Every install also checks for itself. At the start of a session the skill runs `scripts/check-update.mjs`. When a newer release exists, the agent says so and shows the exact update command for that install. The check never blocks a post, and without internet it is skipped.
-
 ## Use it
 
 Just ask, in Bangla, English or German:
@@ -110,14 +117,16 @@ Just ask, in Bangla, English or German:
 - "B2 DAF batch-এর ভর্তির ঘোষণা বানাও, class শুরু ১৩ জানুয়ারি, সোম ও বুধ রাত ৯:৩০"
 - "Make today's A1 quiz: ___ Tisch ist neu. Options der, die, das, den. Then the answer post."
 - "Admission poster for January, story size"
+- "এই PDF-টা EGS theme-এ convert করো"
 
 The agent can also run the renderer directly:
 
 ```bash
 node skills/egs-brand-kit/scripts/render.mjs my-post.json my-post.png
+node skills/egs-brand-kit/pdf/scripts/render.mjs material.html material.pdf
 ```
 
-All data fields are described in [`SKILL.md`](skills/egs-brand-kit/SKILL.md#2-write-the-data-json).
+All data fields are described in [`SKILL.md`](skills/egs-brand-kit/SKILL.md#a-images-poster-announcement-quiz).
 
 ## Develop
 

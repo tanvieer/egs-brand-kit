@@ -16,6 +16,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`VERSION "${version}" is not MAJOR.MI
 
 const others = {
   'package.json': JSON.parse(read('package.json')).version,
+  'skills/egs-brand-kit/package.json': JSON.parse(read('skills/egs-brand-kit/package.json')).version,
   '.claude-plugin/plugin.json': JSON.parse(read('.claude-plugin/plugin.json')).version,
   '.claude-plugin/marketplace.json': JSON.parse(read('.claude-plugin/marketplace.json')).plugins[0].version,
 };
@@ -37,7 +38,7 @@ else {
 const changelog = read('CHANGELOG.md');
 if (!changelog.includes(`## [${version}]`)) fail(`CHANGELOG.md has no "## [${version}]" section`);
 
-for (const file of ['templates/post.html', 'templates/brand.css', 'assets/logo.svg', 'scripts/render.mjs', 'scripts/check-update.mjs']) {
+for (const file of ['templates/post.html', 'templates/brand.css', 'assets/logo.svg', 'assets/qr-linktree.svg', 'scripts/render.mjs', 'package.json', 'pdf/scripts/render.mjs', 'pdf/scripts/extract/extract.py', 'pdf/assets/theme.css', 'pdf/assets/background.jpg']) {
   if (!fs.existsSync(path.join(skill, file))) fail(`missing ${file}`);
 }
 

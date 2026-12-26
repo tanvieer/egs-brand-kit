@@ -8,6 +8,20 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
+### Changed
+- New look for every image: faint EGS logo behind the text, and a footer with the website, Facebook, Instagram, the Telegram group and the Linktree QR code.
+- `SKILL.md` rewritten: images, study material PDFs and PDF conversion in one skill.
+- The renderer also finds Playwright under nvm and no longer waits for a Chrome that hangs on closing.
+
+### Added
+- Study material as A4 PDF in the EGS design (`pdf/scripts/render.mjs`).
+- Conversion of old PDFs, also Bangla ones with a broken text layer (`pdf/scripts/extract/`). PDFs need a one-time setup, see the README.
+
+### Removed
+- `check-update.mjs`: the skill no longer looks for new versions by itself.
+
 ## [1.0.1] - 2026-12-13
 
 ### Fixed
@@ -25,6 +39,7 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/tanvieer/egs-brand-kit/releases/tag/v1.0.0
