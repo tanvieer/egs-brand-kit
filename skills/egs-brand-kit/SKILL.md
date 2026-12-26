@@ -2,7 +2,7 @@
 name: egs-brand-kit
 description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, class slides as PDF and PowerPoint, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, lesson slides or presentation, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "class er slide banao", "ppt banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # EGS brand kit
