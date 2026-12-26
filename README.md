@@ -69,7 +69,7 @@ You can also say where you want to post it:
 
 ### Class slides
 
-The AI asks which design you want:
+Give the AI your topic or your content. Before it starts, it asks you three things: how many minutes the class is, whether your name should be on the slides, and which design you want:
 
 - **Default:** big text, easy to read on a phone. Best for most classes.
 - **Compact:** smaller text, more on one slide. Only when you have a lot of content, for example long word lists.

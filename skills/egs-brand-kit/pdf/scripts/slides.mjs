@@ -50,7 +50,8 @@ const low = `<div class="low">${anchors}<div class="motto">নিজে শি�
 
 const pages = [];
 const intro = (title, sub, info) => `${meta.eyebrow ? `<div class="eyebrow">${esc(meta.eyebrow)}</div>` : ''}<h1${title.length > 34 ? ' class="long"' : ''}>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${info?.length ? `<div class="info">${info.map((item) => `<span>${esc(item)}</span>`).join('')}</div>` : ''}`;
-pages.push({ kind: 'cover', main: intro(meta.title, meta.sub, meta.info) });
+const author = meta.author ? `<div class="author"><strong>${esc(meta.author)}</strong>${meta.authorInfo ? `<span>${esc(meta.authorInfo)}</span>` : ''}</div>` : '';
+pages.push({ kind: 'cover', main: intro(meta.title, meta.sub, meta.info) + author });
 sections.forEach(([, attrs, inner], i) => {
   const part = /class="[^"]*\bpart\b/.test(attrs);
   const title = /<h2[^>]*>[\s\S]*?<\/h2>/.exec(inner)?.[0];
@@ -62,7 +63,7 @@ sections.forEach(([, attrs, inner], i) => {
   if (answers) pages.push({ kind: 'ask', main, label });
   pages.push({ kind: part ? 'part' : answers ? 'show' : 'text', main, label, still: /class="[^"]*\bstill\b/.test(attrs) });
 });
-if (meta.end !== false) pages.push({ kind: 'end', main: `<h1>${esc(meta.end || 'Vielen Dank!')}</h1>${meta.next ? `<div class="sub">${esc(meta.next)}</div>` : ''}` });
+if (meta.end !== false) pages.push({ kind: 'end', main: `<h1>${esc(meta.end || 'Vielen Dank!')}</h1>${meta.next ? `<div class="sub">${esc(meta.next)}</div>` : ''}${author}` });
 
 const brand = '<div><strong>Eso German Shikhi</strong><span>এসো জার্মান শিখি</span></div>';
 // Compact: the heading stands in the header, the EGS name in the footer.
@@ -178,7 +179,12 @@ try {
     const fits = () => main.scrollHeight <= main.clientHeight + 1 && main.scrollWidth <= main.clientWidth + 1
       && (!fit || slide.classList.contains('part') || fit.getBoundingClientRect().height <= area.getBoundingClientRect().height + 1)
       && [...slide.querySelectorAll('.table, .fit li, .fit td, .cards > div')].every((el) => el.scrollWidth <= el.clientWidth + 2);
-    if (!fit) return fits() ? [] : [i];
+    if (!fit) {
+      // First, last and part slides: a long title gets smaller.
+      const title = slide.querySelector('.main h1, .main h2');
+      for (let size = parseFloat(getComputedStyle(title).fontSize); !fits(); size -= 4) { if (size < 38) return [i]; title.style.fontSize = `${size}px`; }
+      return [];
+    }
     slide.querySelectorAll('ul.cols').forEach((list) => list.style.setProperty('--rows', Math.ceil(list.children.length / 2)));
     // Lines that break: a little smaller text without them reads better.
     const breaks = () => [...fit.querySelectorAll('li, td, th, h4, .answer')].reduce((sum, el) => {
