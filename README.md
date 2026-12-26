@@ -19,6 +19,10 @@ Make posters, announcements, quizzes, class slides and study material for **Eso 
 |---|---|---|
 | ![Class slides](docs/samples/slides-1.png) | ![Question slide](docs/samples/slides-7.png) | ![Answer slide](docs/samples/slides-8.png) |
 
+| Compact design | Grammar | Exercise |
+|---|---|---|
+| ![Compact word list](docs/samples/slides-compact-2.png) | ![Compact grammar](docs/samples/slides-compact-3.png) | ![Compact exercise](docs/samples/slides-compact-5.png) |
+
 The texts in these pictures are only examples.
 
 <a name="antigravity-on-windows-egs-staff"></a>
@@ -64,6 +68,11 @@ You can also say where you want to post it:
 **Before you post, read the picture once.** Check the names, dates, times and fees.
 
 ### Class slides
+
+The AI asks which design you want:
+
+- **Default:** big text, easy to read on a phone.
+- **Compact:** smaller text, more on one slide. Good for grammar tables and long word lists.
 
 You always get two files with the same slides:
 

@@ -12,6 +12,7 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ### Added
 - Class slides (16:9): one HTML file gives a PDF and the same slides as PowerPoint, with transitions and click animations. Answers are hidden first: on the next page in the PDF, with a click in PowerPoint. Saved in `materials/slide` by level.
+- Two slide designs: `default` with big text and `compact` with about twice as much on a slide. The agent asks which one.
 
 ### Removed
 - The `materials/ppt` folder: PowerPoint files are in `materials/slide`, next to their PDF.

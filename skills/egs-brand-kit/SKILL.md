@@ -149,12 +149,19 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Always hand over both.
 
-Ask only for what is missing: topic, level, and what the class should cover. With a material PDF as the source, use its words and examples.
+**Always ask first which design the user wants, unless they already said it:** "Default না Compact design চান?" (in their language, with this explanation). Do not choose for them.
+
+| Design | `theme` | For |
+| --- | --- | --- |
+| Default | `"default"` | Big text, one idea on a slide. Good for phones, new words, quiz |
+| Compact | `"compact"` | Smaller text, about twice as much on a slide. Good for grammar tables, long word lists, exercises |
+
+Also ask for what is missing: topic, level, and what the class should cover. With a material PDF as the source, use its words and examples.
 
 1. Write one HTML file: a JSON comment, then one `<section>` for each slide, each with one `<h2>`. The first slide (title) and the last one ("Vielen Dank!") are made from the JSON.
 
 ```html
-<!-- {"title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["Batch A2-14"],"next":"Hausaufgabe: ..."} -->
+<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["Batch A2-14"],"next":"Hausaufgabe: ..."} -->
 <section class="part"><h2><b>1</b>Grammatik</h2></section>
 <section>
 <h2>Was passt?</h2>
@@ -168,7 +175,7 @@ Ask only for what is missing: topic, level, and what the class should cover. Wit
 </section>
 ```
 
-Only `title` is required. `info`: small boxes on the first slide. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. A full example: `<skill>/examples/slides.html`.
+Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
 
 2. `node <skill>/pdf/scripts/slides.mjs <HTML file> <PDF file>`, with the paths from "Where to save". It writes the PDF and, next to it, the PowerPoint file with the same name.
 3. Look at every page of the PDF. The PowerPoint slides are made from the same pages.
@@ -179,6 +186,7 @@ Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.
 | --- | --- |
 | Start of a new part of the lesson | `<section class="part">` with only the `h2` |
 | Two things side by side | `<div class="two"><div class="box">…</div><div class="box">…</div></div>` |
+| List in two columns (many short sentences) | `<ul class="num cols">` |
 | Picture from the user | `<img src="bild.jpg">`, next to the HTML file. Never a generated one with text in it |
 | Right option | `li.right` |
 | Word in a gap | `<span class="answer">ist</span>`: the line is drawn by itself |
@@ -186,7 +194,7 @@ Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.
 
 - **Answers stay hidden first.** In the PDF such a slide becomes two pages, the question and then the solution. In PowerPoint it is one slide and a click shows the solution. Write the slide only once.
 - In PowerPoint, list items, table rows and boxes come one by one with a click. `<section class="still">` shows everything at once.
-- One idea on a slide: about 6 lines, or a table with 6 rows. "TOO MUCH FOR ONE SLIDE" means nothing was saved: split the slide.
+- Default: one idea on a slide, about 6 lines or a table with 6 rows. Compact: about 12 lines or 12 rows, side by side in `div.two` where it helps; do not leave its slides half empty. When the user wants the other design of a finished lesson, change `theme`, split or join the slides, and save it with `-compact` or `-default` at the end of the name. "TOO MUCH FOR ONE SLIDE" means nothing was saved: split the slide.
 - A good lesson: goals, new words, rule with examples, quiz, exercise, homework.
 - The elements in PowerPoint are pictures, so that Bangla looks right on every computer. The text cannot be typed over there: change the HTML file and render again. Say this when the user wants to edit it.
 

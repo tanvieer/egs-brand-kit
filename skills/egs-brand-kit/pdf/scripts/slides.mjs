@@ -23,7 +23,8 @@ if (!srcArg || extra || !/\.pdf$/i.test(outArg || '')) { console.error('Usage: n
 const { PDFDocument } = createRequire(import.meta.url)('pdf-lib');
 
 // How much bigger than on A4 paper: normal text is about 30 px of 720, never below 21.
-const SIZES = [2.6, 2.45, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.72];
+// The compact theme is for much content on one slide: about 21 px, never below 17.
+const SIZES = { default: [2.6, 2.45, 2.3, 2.2, 2.1, 2, 1.9, 1.8, 1.72], compact: [1.8, 1.7, 1.6, 1.5, 1.4] };
 
 const stop = (message) => { console.error(`${srcArg}: ${message}`); process.exit(1); };
 const source = readFileSync(srcArg, 'utf8').replace(/^\uFEFF/, '');
@@ -32,6 +33,8 @@ if (!head) stop('the file must start with <!-- {"title":"…","level":"…"} -->
 let meta;
 try { meta = JSON.parse(head[1]); } catch (error) { stop(`the JSON in the first line is wrong: ${error.message}`); }
 if (!meta.title) stop('"title" is missing in the first line');
+const theme = meta.theme || 'default';
+if (!SIZES[theme]) stop(`unknown theme "${theme}": use "default" or "compact"`);
 
 const body = source.slice(head[0].length).replace(/<!--[\s\S]*?-->/g, '');
 const sections = [...body.matchAll(/<section([^>]*)>([\s\S]*?)<\/section>/g)];
@@ -61,9 +64,13 @@ sections.forEach(([, attrs, inner], i) => {
 });
 if (meta.end !== false) pages.push({ kind: 'end', main: `<h1>${esc(meta.end || 'Vielen Dank!')}</h1>${meta.next ? `<div class="sub">${esc(meta.next)}</div>` : ''}` });
 
-const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind}"><img class="bg" src="background-slide.jpg" alt="">
-<div class="top"><img src="logo-head.jpg" alt=""><div><strong>Eso German Shikhi</strong><span>এসো জার্মান শিখি</span></div><span class="where">${kind === 'cover' ? '' : `${esc(meta.header || meta.title)} · ${i + 1} / ${pages.length}`}</span>${meta.level ? `<div class="level">${esc(meta.level)}</div>` : ''}</div>
-<div class="main">${main}</div>${kind === 'cover' || kind === 'end' ? contact : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
+const brand = '<div><strong>Eso German Shikhi</strong><span>এসো জার্মান শিখি</span></div>';
+// Compact: the heading stands in the header, the EGS name in the footer.
+const inHead = (kind) => theme === 'compact' && ['text', 'ask', 'show'].includes(kind);
+const heading = /<h2[^>]*>[\s\S]*?<\/h2>/;
+const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}"><img class="bg" src="background-slide.jpg" alt="">
+<div class="top"><img src="logo-head.jpg" alt="">${inHead(kind) ? heading.exec(main)[0] : brand}<span class="where">${kind === 'cover' ? '' : `${esc(meta.header || meta.title)} · ${i + 1} / ${pages.length}`}</span>${meta.level ? `<div class="level">${esc(meta.level)}</div>` : ''}</div>
+<div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' || kind === 'end' ? contact : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
 
 // Photographs every element of every slide and says how it moves.
 async function powerpoint(tab) {
@@ -82,7 +89,7 @@ async function powerpoint(tab) {
       add(el.querySelector('.where'), 'base');
       if (type === 'cover' || type === 'end') [...el.querySelectorAll('.main > *')].forEach((node) => add(node, 'auto', 'rise'));
       else {
-        add(el.querySelector('.main > h2'), 'base');
+        add(el.querySelector('.main > h2, .top > h2'), 'base');
         for (const node of el.querySelectorAll('.fit > *')) {
           if (node.matches('ul:not(.opt), ol')) [...node.children].forEach((li) => add(li, 'click', 'wipe'));
           else if (node.matches('.table')) node.querySelectorAll('tr').forEach((row) => add(row, 'click', 'wipe'));
@@ -173,7 +180,7 @@ try {
     if (!fit) return fits() ? [] : [i];
     for (const size of sizes) { fit.style.zoom = size; if (fits()) return []; }
     return [i];
-  }), SIZES);
+  }), SIZES[theme]);
   if (full.length) {
     process.exitCode = 3;
     throw new Error(`TOO MUCH FOR ONE SLIDE, nothing saved: ${full.map((i) => `"${pages[i].label || meta.title}"`).join(', ')}. Shorten it or split it into two slides.`);

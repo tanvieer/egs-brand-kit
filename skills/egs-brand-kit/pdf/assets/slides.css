@@ -24,6 +24,7 @@ body { width: 1280px; }
 
 /* Slides need more air than paper. */
 .fit li + li { margin-top: 1.6mm; }
+.fit ul.cols > li { break-inside: avoid; margin: 0; padding-bottom: 1.6mm; }
 .fit td { padding-top: 1.3mm; padding-bottom: 1.3mm; }
 .fit h4 { font-size: 11.4pt; text-wrap: balance; }
 .fit table { border-collapse: separate; border-spacing: 0; }
@@ -76,3 +77,28 @@ div.answer, p.answer { margin: 2mm 0; padding: 2mm 4mm; border-radius: 3mm; back
 .contact a { font-size: 19px; } .contact .links svg { width: 22px; height: 22px; }
 .contact .motto { font-size: 19px; } .contact .motto small { font-size: 15px; }
 .contact .qr { display: block; width: 112px; padding: 8px 8px 4px; border-radius: 10px; font-size: 11.5px; line-height: 1.5; }
+
+/* ---- compact theme: small header with the heading in it, smaller text, content
+   from the top. For grammar tables, word lists and lessons with much content. ---- */
+.compact .top { margin: 0 36px; padding: 9px 0 7px; }
+.compact .top img { width: 36px; height: 36px; }
+.compact .top h2 { flex: 1; min-width: 0; margin: 0; font-size: 31px; line-height: 1.15; }
+.compact .top .where { flex: none; font-size: 14px; }
+.compact .top .level { min-width: 44px; padding: 3px 12px; font-size: 16px; }
+.compact .main { margin: 0 36px; padding: 14px 0 8px; }
+.compact .area::before { content: none; }
+.compact .fit td { padding-top: .8mm; padding-bottom: .8mm; }
+.compact .fit li + li { margin-top: 1mm; }
+.compact .fit ul.opt { gap: 1.6mm; margin: 1.4mm 0; }
+.compact .fit ul.opt > li { margin: 0; padding-top: 1.1mm; padding-bottom: 1.1mm; }
+.compact .two { gap: 4mm; margin: 1mm 0; }
+.compact .low { gap: 22px; margin: 0 36px; padding: 5px 0 12px; }
+.compact .low strong { color: var(--charcoal); font-size: 13px; font-weight: 700; }
+.compact .low a, .compact .low .motto { font-size: 12.5px; }
+.compact .low svg { width: 14px; height: 14px; }
+.compact .strip { height: 6px; }
+.compact.cover h1, .compact.end h1 { font-size: 70px; } .compact.cover h1.long { font-size: 54px; }
+.compact.cover .sub, .compact.end .sub { font-size: 25px; }
+.compact .info span { font-size: 19px; }
+.compact .contact { margin: 0 36px; padding: 10px 0 18px; } .compact .contact .qr { width: 100px; font-size: 10px; }
+.compact.part .main > h2 { font-size: 60px; }
