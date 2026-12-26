@@ -8,7 +8,18 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-26
+
+### Added
+- Class slides (16:9): one HTML file gives a PDF and the same slides as PowerPoint, with transitions and click animations. Answers are hidden first: on the next page in the PDF, with a click in PowerPoint. Saved in `materials/slide` by level.
+- Two slide designs: `default` with big text and `compact` with about twice as much on a slide. The agent asks which one, and recommends `compact` only for much content.
+- Slides fill themselves: text size and spacing grow with the free space, and the renderer names slides that stay empty.
+
+### Removed
+- The `materials/ppt` folder: PowerPoint files are in `materials/slide`, next to their PDF.
+
 ### Changed
+- The original EGS logo (`logo.webp`) replaces the redrawn vector logo, in the header and behind the text. It is a little stronger in the background, so that "এসো জার্মান শিখি" can be read.
 - README in simple English for EGS staff, with instructions that let an AI agent install the skill from the repository link. Everything technical is in `docs/technical.md`.
 - Fuller study material example.
 
@@ -53,7 +64,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...v1.0.1

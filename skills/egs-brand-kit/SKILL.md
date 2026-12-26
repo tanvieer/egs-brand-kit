@@ -1,8 +1,8 @@
 ---
 name: egs-brand-kit
-description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "PDF ta EGS theme a koro", "PDF convert koro").
+description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, class slides as PDF and PowerPoint, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, lesson slides or presentation, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "class er slide banao", "ppt banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # EGS brand kit
@@ -37,19 +37,22 @@ Downloads/EGSBD/
       2027-01-05-a1-admission-square.png
       source/              the JSON files, same names
   materials/
-    pdf/                   every PDF, new or converted
+    pdf/                   study material, new or converted
       A1/                  level: A1, A2, B1, B2, or General
         a1-kapitel-3-wortschatz.pdf
         source/            the HTML files, same names
-    ppt/                   every PowerPoint file, in the same level folders
+    slide/                 class slides
+      A1/
+        a1-kapitel-3-perfekt.pdf
+        a1-kapitel-3-perfekt.pptx
+        source/            the HTML files and their pictures, same names
 ```
 
-- Missing folders: create them. The two render scripts create the folder of the result by themselves.
+- Missing folders: create them. The render scripts create the folder of the result by themselves.
 - Names: small Latin letters, digits and hyphens, no spaces and no Bangla. Images: `date-topic-size.png`, a quiz answer `date-topic-answer-size.png`.
 - Never overwrite a finished file of another post: add `-2`, `-3`. A correction of the same file replaces it.
 - Only finished files stay there. Put test pictures and page pictures in a temporary folder.
 - Never move or delete other files in Downloads.
-- This skill has no PowerPoint maker. Say so when the user asks for one; do not invent a design.
 - At the end tell the user the full path of every file.
 
 ## Text rules
@@ -142,7 +145,61 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 "TOO WIDE" means a table does not fit: shorten a column or split the table. Real German quotation marks „…“.
 
-# C. Convert an old PDF to the EGS design
+# C. Class slides: PDF and PowerPoint
+
+For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Always hand over both.
+
+**Always ask first which design the user wants, unless they already said it**, in their language, and say which one you recommend. Recommend Default. Recommend Compact only when there is really much content: long word lists (more than about 8 words that belong together), big grammar tables, or long exercises. The user decides.
+
+| Design | `theme` | For |
+| --- | --- | --- |
+| Default | `"default"` | Big text, one idea on a slide. Good for phones, new words, quiz |
+| Compact | `"compact"` | Smaller text, about twice as much on a slide. Good for grammar tables, long word lists, exercises |
+
+Also ask for what is missing: topic, level, and what the class should cover. With a material PDF as the source, use its words and examples.
+
+1. Write one HTML file: a JSON comment, then one `<section>` for each slide, each with one `<h2>`. The first slide (title) and the last one ("Vielen Dank!") are made from the JSON.
+
+```html
+<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["Batch A2-14"],"next":"Hausaufgabe: ..."} -->
+<section class="part"><h2><b>1</b>Grammatik</h2></section>
+<section>
+<h2>Was passt?</h2>
+<h4>Wir ______ nach Hamburg gefahren.</h4>
+<ul class="opt"><li><b class="no">A</b> haben</li><li class="right"><b class="no">B</b> sind</li></ul>
+<div class="answer">Bewegung von A nach B: sein.</div>
+</section>
+<section>
+<h2>Ergänzen Sie</h2>
+<ul class="num"><li><b class="no">1.</b> Der Zug <span class="answer">ist</span> angekommen.</li></ul>
+</section>
+```
+
+Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
+
+2. `node <skill>/pdf/scripts/slides.mjs <HTML file> <PDF file>`, with the paths from "Where to save". It writes the PDF and, next to it, the PowerPoint file with the same name.
+3. Look at every page of the PDF. The PowerPoint slides are made from the same pages.
+
+Inside a slide use the elements of part B (`h4`, lists, `ul.opt`, `table`, `div.box`, `div.tip`, `div.cards`), and also:
+
+| For | Write |
+| --- | --- |
+| Start of a new part of the lesson | `<section class="part"><h2><b>1</b>Wortschatz</h2><p>what comes, one short line</p></section>` |
+| Two things side by side | `<div class="two"><div class="box">…</div><div class="box">…</div></div>` |
+| List in two columns (many short sentences) | `<ul class="num cols">` |
+| Picture from the user | `<img src="bild.jpg">`, next to the HTML file. Never a generated one with text in it |
+| Right option | `li.right` |
+| Word in a gap | `<span class="answer">ist</span>`: the line is drawn by itself |
+| Explanation that belongs to the answer | `<div class="answer">…</div>` |
+
+- **Answers stay hidden first.** In the PDF such a slide becomes two pages, the question and then the solution. In PowerPoint it is one slide and a click shows the solution. Write the slide only once.
+- In PowerPoint, list items, table rows and boxes come one by one with a click. `<section class="still">` shows everything at once.
+- Default: one idea on a slide, about 6 lines or a table with 6 rows. Compact: about 12 lines or 12 rows, side by side in `div.two` where it helps; do not leave its slides half empty. When the user wants the other design of a finished lesson, change `theme`, split or join the slides, and save it with `-compact` or `-default` at the end of the name. "TOO MUCH FOR ONE SLIDE" means nothing was saved: split the slide.
+- No half empty slides. Text and spacing grow by themselves to fill a slide, but one or two short lines stay thin. When the renderer says "MUCH EMPTY SPACE", or a page looks empty, add examples, a tip, a picture from the user or a second column, or join two slides, and render again. When several Compact slides are not full, use Default.
+- A good lesson: goals, new words, rule with examples, quiz, exercise, homework.
+- The elements in PowerPoint are pictures, so that Bangla looks right on every computer. The text cannot be typed over there: change the HTML file and render again. Say this when the user wants to edit it.
+
+# D. Convert an old PDF to the EGS design
 
 Once per computer, in `<skill>`: `python3 -m venv .venv`, then `.venv/bin/pip install pymupdf fonttools uharfbuzz`. On Windows: `py -m venv .venv`, then `.venv\Scripts\pip install pymupdf fonttools uharfbuzz`, and use `<skill>\.venv\Scripts\python` in the commands below.
 

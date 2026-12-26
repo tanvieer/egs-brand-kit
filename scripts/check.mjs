@@ -38,7 +38,7 @@ else {
 const changelog = read('CHANGELOG.md');
 if (!changelog.includes(`## [${version}]`)) fail(`CHANGELOG.md has no "## [${version}]" section`);
 
-for (const file of ['templates/post.html', 'templates/brand.css', 'assets/logo.svg', 'assets/qr-linktree.svg', 'scripts/render.mjs', 'scripts/update.mjs', 'package.json', 'pdf/scripts/render.mjs', 'pdf/scripts/extract/extract.py', 'pdf/assets/theme.css', 'pdf/assets/background.jpg']) {
+for (const file of ['templates/post.html', 'templates/brand.css', 'assets/logo.webp', 'assets/qr-linktree.svg', 'scripts/render.mjs', 'scripts/update.mjs', 'package.json', 'pdf/scripts/render.mjs', 'pdf/scripts/extract/extract.py', 'pdf/assets/theme.css', 'pdf/assets/background.jpg', 'pdf/scripts/slides.mjs', 'pdf/scripts/pptx.mjs', 'pdf/assets/slides.css', 'pdf/assets/background-slide.jpg']) {
   if (!fs.existsSync(path.join(skill, file))) fail(`missing ${file}`);
 }
 
