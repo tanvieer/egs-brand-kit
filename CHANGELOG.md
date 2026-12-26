@@ -8,6 +8,12 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-26
+
+### Fixed
+- Soft shadows can no longer get into a PDF: the renderer leaves them out, and the repository check refuses them in the themes. They were the grey square around the logo in Preview on the Mac.
+- The agent renders an old PDF again when it still has a fault that an update fixed, and hands over only the PDF when the user wants no PowerPoint file.
+
 ## [2.3.1] - 2026-12-26
 
 ### Fixed
@@ -79,7 +85,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.2...HEAD
+[2.3.2]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...v2.2.0

@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { LINKS, QR_URL, esc, tables } from './parts.mjs';
+import { LINKS, QR_URL, esc, noSoftShadows, tables } from './parts.mjs';
 import { pptx } from './pptx.mjs';
 import { launch } from './playwright.mjs';
 
@@ -169,6 +169,8 @@ try {
   const lost = await tab.evaluate(() => [...document.images].filter((img) => !img.complete || !img.naturalWidth).map((img) => img.getAttribute('src')));
   if (lost.length) throw new Error(`picture missing: ${[...new Set(lost)].join(', ')}`);
   await tab.evaluate(() => Promise.all([...document.fonts].map((face) => face.load())));
+  const soft = await tab.evaluate(noSoftShadows);
+  if (soft) console.log(`${srcArg}: ${soft} soft shadows left out, Preview on the Mac shows them as grey squares`);
   // The biggest text size that fits, slide by slide, then the space that is left goes between the lines.
   const { full, empty } = await tab.evaluate((sizes) => {
     const empty = [];
