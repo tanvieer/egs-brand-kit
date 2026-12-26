@@ -8,6 +8,13 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+### Added
+- Class slides: the agent first asks for the length of the class, whether the author's information should be shown, and the design. The number of slides follows the minutes.
+- `author` and `authorInfo` on the first and the last slide.
+
+### Fixed
+- Compact slides: a long title ran into the logo. Very long titles now get smaller.
+
 ## [2.2.0] - 2026-12-26
 
 ### Added

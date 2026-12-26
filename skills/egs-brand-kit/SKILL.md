@@ -149,19 +149,34 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 
 For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, and the same slides as PowerPoint with transitions and animations. Always hand over both.
 
-**Always ask first which design the user wants, unless they already said it**, in their language, and say which one you recommend. Recommend Default. Recommend Compact only when there is really much content: long word lists (more than about 8 words that belong together), big grammar tables, or long exercises. The user decides.
+**Ask before you make anything, also when the user already gave the content.** One short message, in the user's language, with only the questions that are still open:
+
+1. **How many minutes is the class?** It decides the number of slides, see below.
+2. **Should the author's information be on the slides, yes or no?** If yes: which name, and what else (for example role, batch or contact). Show only what the user gives; never take a name from the computer, an account or a file.
+3. **Which design, Default or Compact?** Say which one you recommend. Recommend Default. Recommend Compact only when there is really much content: long word lists (more than about 8 words that belong together), big grammar tables, or long exercises.
+
+Wait for the answers; the user decides. "You decide" means 60 minutes, no author, the design you recommend.
 
 | Design | `theme` | For |
 | --- | --- | --- |
 | Default | `"default"` | Big text, one idea on a slide. Good for phones, new words, quiz |
 | Compact | `"compact"` | Smaller text, about twice as much on a slide. Good for grammar tables, long word lists, exercises |
 
-Also ask for what is missing: topic, level, and what the class should cover. With a material PDF as the source, use its words and examples.
+| Class | Sections (`<section>`) |
+| --- | --- |
+| 30 minutes | about 8 |
+| 45 minutes | about 12 |
+| 60 minutes | about 15 |
+| 90 minutes | about 22 |
+
+Count about 4 minutes for a slide, a quiz or an exercise; with Compact a slide takes longer, so make about a third fewer. When the content is too much for the time, say so and ask what to leave out or whether to make two lessons. When it is too little, offer more examples and exercises on the same topic. Never leave out given content without saying it.
+
+Also ask for the topic or the level when they are missing. With a material PDF as the source, use its words and examples.
 
 1. Write one HTML file: a JSON comment, then one `<section>` for each slide, each with one `<h2>`. The first slide (title) and the last one ("Vielen Dank!") are made from the JSON.
 
 ```html
-<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["Batch A2-14"],"next":"Hausaufgabe: ..."} -->
+<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["60 Minuten"],"author":"Name","authorInfo":"Mentor, A2","next":"Hausaufgabe: ..."} -->
 <section class="part"><h2><b>1</b>Grammatik</h2></section>
 <section>
 <h2>Was passt?</h2>
@@ -175,7 +190,7 @@ Also ask for what is missing: topic, level, and what the class should cover. Wit
 </section>
 ```
 
-Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
+Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide, for example the minutes. `author` and `authorInfo`: name and one short line on the first and the last slide, only when the user wants it. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
 
 2. `node <skill>/pdf/scripts/slides.mjs <HTML file> <PDF file>`, with the paths from "Where to save". It writes the PDF and, next to it, the PowerPoint file with the same name.
 3. Look at every page of the PDF. The PowerPoint slides are made from the same pages.
