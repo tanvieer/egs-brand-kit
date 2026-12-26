@@ -8,6 +8,11 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-26
+
+### Fixed
+- Class slides are easier to read: the logo behind the text is much fainter, and the boxes and tables are almost white. Both designs.
+
 ## [2.4.0] - 2026-12-26
 
 ### Added
@@ -91,7 +96,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.2...v2.4.0
 [2.3.2]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...v2.3.1
