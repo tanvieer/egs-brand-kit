@@ -128,4 +128,4 @@ div.answer, p.answer { margin: 2mm 0; padding: calc(2mm + var(--air) * 2mm) 4mm;
 .compact .fit > ul:not(.opt) > li > .no { left: 3mm; }
 .compact .fit > ul:not(.num):not(.check):not(.opt) > li::before { left: 3mm; }
 .compact .answer:not(div):not(p) { min-width: 4em; }
-.fit > p:only-child { font-size: 20pt; line-height: 1.35; text-align: center; text-wrap: balance; }
+.slide:not(.part) .fit > p:only-child { font-size: 20pt; line-height: 1.35; text-align: center; text-wrap: balance; }
