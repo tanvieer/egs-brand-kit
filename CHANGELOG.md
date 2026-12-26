@@ -8,6 +8,13 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-26
+
+### Added
+- One place for everything the kit makes: `Downloads/EGSBD`, with `posters` by month and `materials/pdf` and `materials/ppt` by level.
+- Daily update: before the first job of a day the skill looks for a new release and installs it. Without internet the installed version keeps working.
+- Both renderers create the folder of the result when it is missing.
+
 ## [2.0.0] - 2026-12-26
 
 ### Changed
@@ -42,7 +49,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/tanvieer/egs-brand-kit/releases/tag/v1.0.0

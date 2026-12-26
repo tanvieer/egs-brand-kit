@@ -57,9 +57,9 @@ cd "$skills\egs-brand-kit"
 npm.cmd install
 ```
 
-3. Open Antigravity, open the folder where you want to keep your posters, and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The agent saves the picture as a PNG in that folder.
+3. Open Antigravity and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The picture is saved in `Downloads\EGSBD\posters`.
 
-Run the same commands again to update. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
+The skill updates itself: once a day, before the first job, it looks for a new version here. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
 
 ### Antigravity on Mac
 
@@ -136,8 +136,7 @@ New versions are published as [GitHub releases](https://github.com/tanvieer/egs-
 |---|---|
 | Claude Code plugin | Automatic once auto-update is on, or `/plugin marketplace update egs-brand-kit` |
 | git clone (linked) | `git pull` |
-| `npx skills add` | Run `npx skills add tanvieer/egs-brand-kit` again |
-| Antigravity | Run the install steps again |
+| Antigravity, `npx skills add`, or an unzipped release | By itself, once a day before the first job. At once: ask the agent to update the EGS skill |
 | ChatGPT or claude.ai upload | Upload the new zip. Web apps cannot pull updates by themselves |
 
 ## Use it
@@ -148,6 +147,14 @@ Just ask, in Bangla, English or German:
 - "Make today's A1 quiz: ___ Tisch ist neu. Options der, die, das, den. Then the answer post."
 - "Admission poster for January, story size"
 - "এই PDF-টা EGS theme-এ convert করো"
+
+Everything is saved in your Downloads folder:
+
+```text
+Downloads/EGSBD/posters/2027-01/        posters, announcements and quizzes, by month
+Downloads/EGSBD/materials/pdf/A1/       study material as PDF, by level
+Downloads/EGSBD/materials/ppt/A1/       PowerPoint files, by level (the kit does not make these yet)
+```
 
 The agent can also run the renderer directly:
 

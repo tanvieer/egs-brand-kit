@@ -32,6 +32,7 @@ const size = SIZES[data.size] ? data.size : 'square';
 data.size = size;
 const [width, height] = SIZES[size];
 const out = path.resolve(outArg || dataPath.replace(/\.json$/i, '') + '.png');
+fs.mkdirSync(path.dirname(out), { recursive: true });
 
 // The page sits next to brand.css so its relative asset paths resolve.
 const template = fs.readFileSync(path.join(templateDir, 'post.html'), 'utf8');

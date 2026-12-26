@@ -7,3 +7,4 @@ __pycache__/
 .render-*.html
 # Renders made while testing examples (the gallery lives in docs/samples)
 skills/egs-brand-kit/examples/*.png
+.last-update-check
