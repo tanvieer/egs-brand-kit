@@ -8,6 +8,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-26
+
 ### Added
 - Class slides (16:9): one HTML file gives a PDF and the same slides as PowerPoint, with transitions and click animations. Answers are hidden first: on the next page in the PDF, with a click in PowerPoint. Saved in `materials/slide` by level.
 
@@ -60,7 +62,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/tanvieer/egs-brand-kit/compare/v1.0.0...v1.0.1
