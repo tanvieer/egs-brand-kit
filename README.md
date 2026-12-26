@@ -37,7 +37,33 @@ Every image below was made by this kit from the JSON files in [`skills/egs-brand
 
 Pick the AI you use. The skill folder is the same everywhere: [`skills/egs-brand-kit/`](skills/egs-brand-kit/).
 
-To draw images, the agent needs to run Node.js 18+ together with Playwright or Google Chrome. Claude Code, Codex and other agents on your computer usually have these. If a web chat's sandbox cannot start a browser, the agent will tell you. In that case, render on your computer or use an agent that runs there.
+To draw images, the agent needs Node.js 18+ and Google Chrome or Microsoft Edge. Claude Code, Codex and other agents on your computer usually have these. If a web chat's sandbox cannot start a browser, the agent will tell you. In that case, render on your computer or use an agent that runs there.
+
+### Antigravity on Windows (EGS staff)
+
+You need [Antigravity](https://antigravity.google/), [Node.js](https://nodejs.org/) (the LTS version, all default options) and Google Chrome or Microsoft Edge.
+
+1. Close Antigravity. Open **PowerShell** from the Start menu.
+2. Paste this and press Enter. It downloads the latest version, puts it in Antigravity's skills folder and sets it up:
+
+```powershell
+$skills = "$HOME\.gemini\config\skills"
+$zip = "$env:TEMP\egs-brand-kit.zip"
+New-Item -ItemType Directory -Force $skills | Out-Null
+$release = Invoke-RestMethod https://api.github.com/repos/tanvieer/egs-brand-kit/releases/latest
+Invoke-WebRequest $release.assets[0].browser_download_url -OutFile $zip -UseBasicParsing
+Expand-Archive $zip $skills -Force
+cd "$skills\egs-brand-kit"
+npm.cmd install
+```
+
+3. Open Antigravity, open the folder where you want to keep your posters, and ask: "EGS-এর জন্য একটা poster বানাও: A1 batch-এর ভর্তি চলছে". The agent saves the picture as a PNG in that folder.
+
+Run the same commands again to update. If PowerShell says `npm.cmd` is not recognized, install Node.js, then open a new PowerShell window.
+
+### Antigravity on Mac
+
+Unzip the [latest release](https://github.com/tanvieer/egs-brand-kit/releases/latest) into `~/.gemini/config/skills/`, then run `npm install` in `~/.gemini/config/skills/egs-brand-kit`.
 
 ### ChatGPT (web)
 
@@ -84,19 +110,22 @@ A linked git clone updates with `git pull`.
 
 ### First-time setup for drawing (once per computer)
 
+Run this in the skill folder, the one with `SKILL.md` (Windows PowerShell: `npm.cmd install`):
+
 ```bash
-npm install -g playwright
-npx playwright install chromium
+npm install
 ```
 
-If Google Chrome is already installed, the kit uses it for images, and this step is optional.
+The kit draws with the installed Google Chrome or Microsoft Edge. Without either, also run `npx playwright-core install chromium`.
 
-For study material PDFs, Playwright is needed, and one package inside the skill folder. To convert old PDFs, add the Python packages too:
+Only for converting old PDFs, add Python and its packages, in the same folder:
 
 ```bash
-cd skills/egs-brand-kit          # the folder with SKILL.md
-npm install
-python3 -m venv .venv && .venv/bin/pip install pymupdf fonttools uharfbuzz
+python3 -m venv .venv && .venv/bin/pip install pymupdf fonttools uharfbuzz   # Mac, Linux
+```
+
+```powershell
+py -m venv .venv; .venv\Scripts\pip install pymupdf fonttools uharfbuzz     # Windows
 ```
 
 ## Updates
@@ -108,6 +137,7 @@ New versions are published as [GitHub releases](https://github.com/tanvieer/egs-
 | Claude Code plugin | Automatic once auto-update is on, or `/plugin marketplace update egs-brand-kit` |
 | git clone (linked) | `git pull` |
 | `npx skills add` | Run `npx skills add tanvieer/egs-brand-kit` again |
+| Antigravity | Run the install steps again |
 | ChatGPT or claude.ai upload | Upload the new zip. Web apps cannot pull updates by themselves |
 
 ## Use it

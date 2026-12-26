@@ -70,9 +70,10 @@ def tidy(h):
     h=re.sub(r'<colgroup>.*?</colgroup>','',h)
     return h
 if __name__=='__main__':
+    sys.stdout.reconfigure(encoding='utf-8')  # Windows consoles default to cp1252
     if len(sys.argv)!=3: sys.exit(__doc__)
     src,out=sys.argv[1:]; D=doc(src); h=tidy(tohtml(D)); name=os.path.splitext(os.path.basename(src))[0]
-    open(out,'w').write('<!-- '+json.dumps(dict(title=name,eyebrow='',level='',sub='',header=''),ensure_ascii=False)+' -->\n'+h+'\n')
+    open(out,'w',encoding='utf-8').write('<!-- '+json.dumps(dict(title=name,eyebrow='',level='',sub='',header=''),ensure_ascii=False)+' -->\n'+h+'\n')
     # running headers, footers and repeated table heads; check.py reads this file
-    open(out+'.dropped.txt','w').write('\n'.join(s for _,s in D['dropped']))
+    open(out+'.dropped.txt','w',encoding='utf-8').write('\n'.join(s for _,s in D['dropped']))
     print(f"{out}: {D['pages']} pages, {h.count('<table>')} tables, {len(D['dropped'])} running lines dropped, {h.count('⟦')+h.count('⟨')} words to type by eye")

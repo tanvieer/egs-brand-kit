@@ -33,7 +33,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const browser = await launch();
 
 async function render(srcArg, outArg) {
-  const source = readFileSync(srcArg, 'utf8');
+  const source = readFileSync(srcArg, 'utf8').replace(/^\uFEFF/, '');
   const head = /^\s*<!--\s*(\{[\s\S]*?\})\s*-->/.exec(source);
   if (!head) throw new Error(srcArg + ': the file must start with <!-- {"title":"…","level":"…"} -->');
   const meta = JSON.parse(head[1]);

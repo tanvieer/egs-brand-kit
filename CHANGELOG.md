@@ -13,11 +13,14 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 ### Changed
 - New look for every image: faint EGS logo behind the text, and a footer with the website, Facebook, Instagram, the Telegram group and the Linktree QR code.
 - `SKILL.md` rewritten: images, study material PDFs and PDF conversion in one skill.
+- Amounts are always in English digits (৳ 18,000), also in Bangla posts.
 - The renderer also finds Playwright under nvm and no longer waits for a Chrome that hangs on closing.
 
 ### Added
 - Study material as A4 PDF in the EGS design (`pdf/scripts/render.mjs`).
-- Conversion of old PDFs, also Bangla ones with a broken text layer (`pdf/scripts/extract/`). PDFs need a one-time setup, see the README.
+- Conversion of old PDFs, also Bangla ones with a broken text layer (`pdf/scripts/extract/`).
+- Windows support: Microsoft Edge as well as Chrome, UTF-8 files with a BOM, and install steps for Antigravity.
+- One setup command, `npm install` in the skill folder.
 
 ### Removed
 - `check-update.mjs`: the skill no longer looks for new versions by itself.

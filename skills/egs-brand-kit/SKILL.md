@@ -14,6 +14,8 @@ metadata:
 - Render one file at a time.
 - **Always open and look at the finished file** before you hand it over. If a command fails, show the error; never report a check you did not do.
 
+**First use on a computer:** when `<skill>/node_modules` is missing, run `npm install` in `<skill>` once (Windows PowerShell: `npm.cmd install`). It needs Node.js 18 or newer; the browser is the installed Chrome or Edge. Save JSON and HTML files as UTF-8.
+
 Fonts (fixed): Inter for Latin text, Hind Siliguri for all Bangla, Newsreader for the title and section headings of PDFs only.
 Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram group t.me/+MMwH5QZbOEU5ZTVl, "নিজে শিখি, অন্যকে শেখাই" ESTD 2019, QR code to https://linktr.ee/egsbd.
 
@@ -21,7 +23,7 @@ Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram grou
 
 - Bangla **আপনি** (never তুমি), German **Sie** (never du) when you address students.
 - Bangla in Bangla script, never in Latin letters. Course words stay English: batch, class, quiz, online, model test, Course fee.
-- Bangla posts use Bangla digits (১৩ জানুয়ারি ২০২৭, রাত ৯:৩০, ৳১৮,০০০). Times are Bangladesh time; add "(GMT+6)" in English and German posts.
+- Bangla posts use Bangla digits for dates and times (১৩ জানুয়ারি ২০২৭, রাত ৯:৩০), but **amounts always in English digits**: ৳ 18,000, never ৳১৮,০০০. Times are Bangladesh time; add "(GMT+6)" in English and German posts.
 - No emoji. No rows of exclamation marks.
 - Dates, fees, batch codes and times only from the user. Never invent them; ask.
 - Links in the content: only www.egsbd.org pages.
@@ -92,7 +94,7 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 `title` is required. `header` is the short name next to the page number (default: the title). Leave `level` out when there is none.
 
 2. `node <skill>/pdf/scripts/render.mjs in.html out.pdf`
-3. Look at every page as a picture (`pdftoppm -r 80 -png out.pdf page`).
+3. Look at every page as a picture (`pdftoppm -r 80 -png out.pdf page`; without pdftoppm open the PDF itself).
 
 | For | Write |
 | --- | --- |
@@ -108,6 +110,8 @@ For several sizes change only `size`. After a quiz, offer the answer post.
 "TOO WIDE" means a table does not fit: shorten a column or split the table. Real German quotation marks „…“.
 
 # C. Convert an old PDF to the EGS design
+
+Once per computer, in `<skill>`: `python3 -m venv .venv`, then `.venv/bin/pip install pymupdf fonttools uharfbuzz`. On Windows: `py -m venv .venv`, then `.venv\Scripts\pip install pymupdf fonttools uharfbuzz`, and use `<skill>\.venv\Scripts\python` in the commands below.
 
 1. `<skill>/.venv/bin/python <skill>/pdf/scripts/extract/extract.py old.pdf material.html` takes the text exactly, also Bangla with a broken text layer. Words it cannot prove are marked with ⟦ ⟧ or ⟨ ⟩: read those from the picture of the page. A scanned PDF gives an empty file: type the text from the page pictures and read it back line by line.
 2. Fill in the JSON line. Remove the old cover, logo, header and footer. Compare every page with the old one and repair the structure: rows or questions cut by a page break, mixed columns, headings, header rows as `th`.
