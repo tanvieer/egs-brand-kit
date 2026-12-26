@@ -20,7 +20,7 @@ import { launch } from './playwright.mjs';
 const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const [srcArg, outArg, extra] = process.argv.slice(2);
 if (!srcArg || extra || !/\.pdf$/i.test(outArg || '')) { console.error('Usage: node slides.mjs <slides.html> <out.pdf>'); process.exit(2); }
-const { PDFDocument } = createRequire(import.meta.url)('pdf-lib');
+const { PDFDocument, PDFHexString, PDFName } = createRequire(import.meta.url)('pdf-lib');
 
 // How much bigger than on A4 paper: normal text is 21 to 35 px of 720.
 // The compact theme is for much content on one slide: 17 to 27 px.
@@ -46,11 +46,16 @@ const pictures = (html) => html.replace(/(<img[^>]*\ssrc=")([^"]+)"/g, (all, sta
 
 const anchors = LINKS.map(([url, label, icon]) => `<a href="${url}"><svg viewBox="0 0 24 24">${icon}</svg>${label}</a>`).join('');
 const contact = `<div class="contact"><div class="links">${anchors}</div><div class="motto">নিজে শিখি, অন্যকে শেখাই<small>ESTD 2019</small></div><a class="qr" href="${QR_URL}"><img src="qr-linktree.svg" alt="">linktr.ee/egsbd</a></div>`;
+// The last slide has the QR code big, for the students' phones, so not again in the footer.
+const contactEnd = contact.replace(/<a class="qr"[\s\S]*?<\/a>/, '');
+const scan = `<a class="scan" href="${QR_URL}"><img src="qr-linktree.svg" alt=""><strong>QR কোডটি স্ক্যান করুন</strong><span>Scannen Sie den QR-Code</span><small>linktr.ee/egsbd</small></a>`;
 const low = `<div class="low">${anchors}<div class="motto">নিজে শিখি, অন্যকে শেখাই</div></div>`;
 
 const pages = [];
 const intro = (title, sub, info) => `${meta.eyebrow ? `<div class="eyebrow">${esc(meta.eyebrow)}</div>` : ''}<h1${title.length > 34 ? ' class="long"' : ''}>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${info?.length ? `<div class="info">${info.map((item) => `<span>${esc(item)}</span>`).join('')}</div>` : ''}`;
-const author = meta.author ? `<div class="author"><strong>${esc(meta.author)}</strong>${meta.authorInfo ? `<span>${esc(meta.authorInfo)}</span>` : ''}</div>` : '';
+// Without a name the place stays empty, and the PDF says where it is (EGSAuthor below):
+// the EGS staff panel shows the name of the signed-in staff member there.
+const author = meta.author === undefined || meta.author === '' ? '<div class="author place"></div>' : meta.author ? `<div class="author"><strong>${esc(meta.author)}</strong>${meta.authorInfo ? `<span>${esc(meta.authorInfo)}</span>` : ''}</div>` : '';
 pages.push({ kind: 'cover', main: intro(meta.title, meta.sub, meta.info) + author });
 sections.forEach(([, attrs, inner], i) => {
   const part = /class="[^"]*\bpart\b/.test(attrs);
@@ -69,9 +74,9 @@ const brand = '<div><strong>Eso German Shikhi</strong><span>এসো জার�
 // Compact: the heading stands in the header, the EGS name in the footer.
 const inHead = (kind) => theme === 'compact' && ['text', 'ask', 'show'].includes(kind);
 const heading = /<h2[^>]*>[\s\S]*?<\/h2>/;
-const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}">${kind === 'cover' || kind === 'end' ? '<img class="big-logo" src="logo.webp" alt="">' : '<img class="bg" src="background-slide.jpg" alt="">'}
+const slides = pages.map(({ kind, main }, i) => `<div class="slide ${kind} ${theme}">${kind === 'cover' ? '<img class="big-logo" src="logo.webp" alt="">' : kind === 'end' ? scan : '<img class="bg" src="background-slide.jpg" alt="">'}
 <div class="top"><img src="logo-head.jpg" alt="">${inHead(kind) ? heading.exec(main)[0] : brand}<span class="where">${kind === 'cover' ? '' : `${esc(meta.header || meta.title)} · ${i + 1} / ${pages.length}`}</span>${meta.level ? `<div class="level">${esc(meta.level)}</div>` : ''}</div>
-<div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' || kind === 'end' ? contact : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
+<div class="main">${inHead(kind) ? main.replace(heading, '') : main}</div>${kind === 'cover' ? contact : kind === 'end' ? contactEnd : inHead(kind) ? low.replace('<div class="low">', '<div class="low"><strong>Eso German Shikhi</strong>') : low}<div class="strip"><i></i><i></i><i></i></div></div>`).join('\n');
 
 // Photographs every element of every slide and says how it moves.
 async function powerpoint(tab) {
@@ -154,7 +159,7 @@ async function powerpoint(tab) {
         joined = !unit.only;
       }
     }
-    const links = kind !== 'cover' && kind !== 'end' ? [] : await slide.evaluate((el) => [...el.querySelectorAll('.contact a')].map((a) => { const r = a.getBoundingClientRect(); const s = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, url: a.href }; }));
+    const links = kind !== 'cover' && kind !== 'end' ? [] : await slide.evaluate((el) => [...el.querySelectorAll('.contact a, a.scan')].map((a) => { const r = a.getBoundingClientRect(); const s = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, url: a.href }; }));
     out.push({ name: label || meta.title, transition: kind === 'part' ? 'push' : 'fade', background, pictures, links, steps });
   }
   return out;
@@ -215,6 +220,12 @@ try {
   if (pdf.getPageCount() !== pages.length) throw new Error(`${pdf.getPageCount()} pages instead of ${pages.length}`);
   pdf.setTitle(`${meta.title}${meta.level ? ` (${meta.level})` : ''} – Eso German Shikhi`);
   pdf.setAuthor('Eso German Shikhi (EGS)'); pdf.setSubject('www.egsbd.org'); pdf.setCreator('egs-brand-kit'); pdf.setProducer('egs-brand-kit');
+  // Parts of the page, from its top left corner. EGS portal: apps/staff_panel/src/pdfAuthor.js.
+  const places = await tab.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((slide, i) => [...slide.querySelectorAll('.author.place')].map((el) => {
+    const r = el.getBoundingClientRect(); const s = slide.getBoundingClientRect(); const part = (value) => Math.round(value * 1e4) / 1e4;
+    return { page: i + 1, x: part((r.left - s.left) / s.width), y: part((r.top - s.top) / s.height), w: part(r.width / s.width), h: part(r.height / s.height) };
+  })));
+  if (places.length) pdf.getInfoDict().set(PDFName.of('EGSAuthor'), PDFHexString.fromText(JSON.stringify(places)));
   const slidesOut = await powerpoint(tab);
   const pptOut = outArg.replace(/\.pdf$/i, '.pptx');
   mkdirSync(dirname(resolve(outArg)), { recursive: true });

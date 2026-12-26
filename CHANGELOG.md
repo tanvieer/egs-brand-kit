@@ -8,6 +8,12 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-26
+
+### Added
+- Class slides keep an empty place for the teacher's name on the first and the last slide. The EGS staff panel shows the name of the signed-in staff member there. A fixed name is still possible with `author`, and `"author": false` leaves the place out.
+- The last slide shows the Linktree QR code big, with the words to scan it, in place of the big logo.
+
 ## [2.3.2] - 2026-12-26
 
 ### Fixed
@@ -85,7 +91,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.2...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.2...v2.4.0
 [2.3.2]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.2.0...v2.3.0

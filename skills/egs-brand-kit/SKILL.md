@@ -2,7 +2,7 @@
 name: egs-brand-kit
 description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, class slides as PDF and PowerPoint, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, lesson slides or presentation, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "class er slide banao", "ppt banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.3.2"
+  version: "2.4.0"
 ---
 
 # EGS brand kit
@@ -152,10 +152,10 @@ For teaching on a shared screen, 16:9. One HTML file gives both files: the PDF, 
 **Ask before you make anything, also when the user already gave the content.** One short message, in the user's language, with only the questions that are still open:
 
 1. **How many minutes is the class?** It decides the number of slides, see below.
-2. **Should the author's information be on the slides, yes or no?** If yes: which name, and what else (for example role, batch or contact). Show only what the user gives; never take a name from the computer, an account or a file.
+2. **Whose name should be on the slides?** Recommend leaving the place empty: when a staff member opens the PDF in the EGS staff panel (a material for staff), their own name appears there. Or a fixed name: then which name, and what else (for example role, batch or contact). Show only what the user gives; never take a name from the computer, an account or a file.
 3. **Which design, Default or Compact?** Say which one you recommend. Recommend Default. Recommend Compact only when there is really much content: long word lists (more than about 8 words that belong together), big grammar tables, or long exercises.
 
-Wait for the answers; the user decides. "You decide" means 60 minutes, no author, the design you recommend.
+Wait for the answers; the user decides. "You decide" means 60 minutes, an empty place for the name, the design you recommend.
 
 | Design | `theme` | For |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Also ask for the topic or the level when they are missing. With a material PDF a
 1. Write one HTML file: a JSON comment, then one `<section>` for each slide, each with one `<h2>`. The first slide (title) and the last one ("Vielen Dank!") are made from the JSON.
 
 ```html
-<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["60 Minuten"],"author":"Name","authorInfo":"Mentor, A2","next":"Hausaufgabe: ..."} -->
+<!-- {"theme":"default","title":"Perfekt mit „sein“","eyebrow":"Grammatik","level":"A2","sub":"Wann benutzt man sein, wann haben?","info":["60 Minuten"],"next":"Hausaufgabe: ..."} -->
 <section class="part"><h2><b>1</b>Grammatik</h2></section>
 <section>
 <h2>Was passt?</h2>
@@ -190,7 +190,7 @@ Also ask for the topic or the level when they are missing. With a material PDF a
 </section>
 ```
 
-Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide, for example the minutes. `author` and `authorInfo`: name and one short line on the first and the last slide, only when the user wants it. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
+Only `title` is required; without `theme` the design is the default one. `info`: small boxes on the first slide, for example the minutes. Leave `author` out for the empty place on the first and the last slide. `author` and `authorInfo`: a fixed name and one short line there. `"author": false`: no place at all. `next`: line on the last slide. `end`: other words than "Vielen Dank!", or `false` for no last slide. The last slide always shows the Linktree QR code big with "QR কোডটি স্ক্যান করুন"; the script draws it, so do not add your own. `header`: short name next to the slide number. Full examples: `<skill>/examples/slides.html` and `slides-compact.html`.
 
 2. `node <skill>/pdf/scripts/slides.mjs <HTML file> <PDF file>`, with the paths from "Where to save". It writes the PDF and, next to it, the PowerPoint file with the same name.
 3. Look at every page of the PDF. The PowerPoint slides are made from the same pages.
