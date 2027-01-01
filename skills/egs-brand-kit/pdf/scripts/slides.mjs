@@ -45,7 +45,7 @@ if (body.replace(/<section[^>]*>[\s\S]*?<\/section>/g, '').trim()) stop('there i
 const pictures = (html) => html.replace(/(<img[^>]*\ssrc=")([^"]+)"/g, (all, start, src) => (/^(https?|data|file):/.test(src) ? all : `${start}${pathToFileURL(resolve(dirname(srcArg), src)).href}"`));
 
 const anchors = LINKS.map(([url, label, icon]) => `<a href="${url}"><svg viewBox="0 0 24 24">${icon}</svg>${label}</a>`).join('');
-const contact = `<div class="contact"><div class="links">${anchors}</div><div class="motto">নিজে শিখি, অন্যকে শেখাই<small>ESTD 2019</small></div><a class="qr" href="${QR_URL}"><img src="qr-linktree.svg" alt="">linktr.ee/egsbd</a></div>`;
+const contact = `<div class="contact"><div class="links">${anchors}</div><div class="motto">নিজে শিখি, অন্যকে শেখাই<small>ESTD 2020</small></div><a class="qr" href="${QR_URL}"><img src="qr-linktree.svg" alt="">linktr.ee/egsbd</a></div>`;
 // The last slide has the QR code big, for the students' phones, so not again in the footer.
 const contactEnd = contact.replace(/<a class="qr"[\s\S]*?<\/a>/, '');
 const scan = `<a class="scan" href="${QR_URL}"><img src="qr-linktree.svg" alt=""><strong>QR কোডটি স্ক্যান করুন</strong><span>Scannen Sie den QR-Code</span><small>linktr.ee/egsbd</small></a>`;
