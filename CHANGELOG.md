@@ -8,6 +8,11 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+## [2.4.2] - 2027-01-01
+
+### Fixed
+- The founding year is 2020, not 2019: the footer of every image, PDF and slide says ESTD 2020. The exact date, 23 January 2020, is in the skill.
+
 ## [2.4.1] - 2026-12-26
 
 ### Fixed
@@ -96,7 +101,8 @@ All notable changes to the EGS brand kit. The format follows [Keep a Changelog](
 - `check-update.mjs`: tells the agent when a newer release exists and how to update.
 - Install as an Agent Skill (any agent), a Claude Code plugin, or a zip for claude.ai.
 
-[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.1...HEAD
+[Unreleased]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.2...HEAD
+[2.4.2]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/tanvieer/egs-brand-kit/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.2...v2.4.0
 [2.3.2]: https://github.com/tanvieer/egs-brand-kit/compare/v2.3.1...v2.3.2

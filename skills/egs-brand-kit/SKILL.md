@@ -2,7 +2,7 @@
 name: egs-brand-kit
 description: Make everything Eso German Shikhi (EGS) publishes in the one EGS design - posters, announcements, daily quizzes and quiz answers as PNG images, class slides as PDF and PowerPoint, and study material as A4 PDF (new, or an old PDF converted to the EGS theme) - with the EGS logo, faint logo background, website, Facebook, Instagram, Telegram group and Linktree QR code. Use for any EGS post, banner, poster, notice, quiz card, admission or class announcement, worksheet, vocabulary or grammar PDF, lesson slides or presentation, in Bangla, English or German ("poster banao", "announcement dao", "quiz post", "ghoshona", "material banao", "class er slide banao", "ppt banao", "PDF ta EGS theme a koro", "PDF convert koro").
 metadata:
-  version: "2.4.1"
+  version: "2.4.2"
 ---
 
 # EGS brand kit
@@ -24,7 +24,8 @@ Use `--force` only when the user asks for an update check.
 **First use on a computer:** when `<skill>/node_modules` is missing, run `npm install` in `<skill>` once (Windows PowerShell: `npm.cmd install`). It needs Node.js 18 or newer; the browser is the installed Chrome or Edge. Save JSON and HTML files as UTF-8.
 
 Fonts (fixed): Inter for Latin text, Hind Siliguri for all Bangla, Newsreader for the title and section headings of PDFs only.
-Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram group t.me/+MMwH5QZbOEU5ZTVl, "নিজে শিখি, অন্যকে শেখাই" ESTD 2019, QR code to https://linktr.ee/egsbd.
+Footer (fixed): egsbd.org, fb/esogermanshikhi, ig/esogermanshikhi, Telegram group t.me/+MMwH5QZbOEU5ZTVl, "নিজে শিখি, অন্যকে শেখাই" ESTD 2020, QR code to https://linktr.ee/egsbd.
+EGS was founded on **23 January 2020**. Never write 2019, also when an old text or PDF says so; tell the user what you corrected.
 
 ## Where to save
 
